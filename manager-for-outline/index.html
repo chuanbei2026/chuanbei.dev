@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Manager for Outline · chuanbei.dev</title>
+<meta name="description" content="一个原生 iOS 开源客户端，在手机上管理你自己架设的 Outline (Shadowbox) 服务器：访问密钥、流量上限、ss:// 分享和用量。非官方，与 Outline / Jigsaw 无关。">
+<meta name="theme-color" content="#07211a">
+<link rel="icon" href="../icon-outline.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;800&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+:root{
+  --ink:#eafaf3; --soft:#d6ece2cc; --muted:#bcd9ccb0;
+  --glass:#0f2b22cc; --glass-hover:#143a2ee6; --edge:#8ff0c422;
+  --accent:#4fd3a0; --accent-soft:#8fe9c6;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--ink);background:#07211a;
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif}
+.bg{position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(1200px 700px at 78% -8%,#1b7d5a44 0%,#07211a00 60%),
+    radial-gradient(900px 600px at 8% 108%,#12503f66 0%,#07211a00 60%),
+    #07211a}
+.page{max-width:980px;margin:0 auto;
+  padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));
+  padding-block:max(26px,env(safe-area-inset-top,0px)) max(40px,env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.16em;color:var(--soft)}
+.top a.home{color:var(--soft);text-decoration:none}
+.top a.home:hover{color:var(--ink)}
+.lang{margin-left:auto;display:flex;padding:3px;border-radius:99px;background:var(--glass);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);letter-spacing:.04em}
+.lang button{font:inherit;font-size:12px;color:var(--muted);background:none;border:0;border-radius:99px;padding:4px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#8ff0c41f;color:var(--ink)}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{display:flex;gap:22px;align-items:center;margin-top:40px}
+.hero img.app{flex:none;width:104px;height:104px;border-radius:24px;box-shadow:0 10px 40px #0007;border:1px solid var(--edge)}
+h1{margin:0;font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;
+  font-size:clamp(34px,5.4vw,56px);line-height:1.05;letter-spacing:.01em}
+html[lang="en"] h1{font-family:"Noto Serif",Georgia,serif;font-weight:800;letter-spacing:-.01em}
+.tagline{margin:10px 0 0;font-size:clamp(15px,1.7vw,18px);color:var(--soft);max-width:34em;text-wrap:balance}
+.badge{display:inline-flex;align-items:center;gap:7px;margin-top:40px;padding:7px 13px;border-radius:99px;
+  background:#f0c15415;border:1px solid #f0c15455;color:#f3d79a;font-size:12.5px;line-height:1.4}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;
+  padding:11px 18px;border-radius:12px;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.btn.primary{background:var(--accent);color:#06251c}
+.btn.primary:hover{transform:translateY(-2px);background:var(--accent-soft)}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--edge)}
+.btn.ghost:hover{transform:translateY(-2px);background:var(--glass-hover)}
+h2{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;font-size:13px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--muted);margin:46px 0 14px}
+html[lang="en"] h2{font-family:"Noto Serif",Georgia,serif}
+.lede{font-size:15.5px;line-height:1.75;color:var(--soft);max-width:60ch}
+.feat{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.feat li{display:flex;gap:10px;padding:14px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:14px;color:var(--soft)}
+.feat li b{color:var(--ink);font-weight:600}
+.feat .mk{flex:none;color:var(--accent);font-weight:700}
+.shots{display:grid;gap:16px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--edge);box-shadow:0 8px 28px #0006;background:#0b2a21}
+.shots figcaption{margin-top:8px;font-size:12.5px;color:var(--muted);text-align:center}
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--edge);
+  display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--soft)}
+@media (max-width:560px){.hero{flex-direction:column;text-align:center;align-items:center}.hero img.app{width:92px;height:92px}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main class="page">
+  <div class="top">
+    <a class="home" href="/">← <span data-i="home">川贝的小站</span></a>
+    <div class="lang" role="group" aria-label="语言 / Language">
+      <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <img class="app" src="../icon-outline.png" alt="Manager for Outline app icon" width="104" height="104">
+    <div>
+      <h1>Manager for Outline</h1>
+      <p class="tagline" data-i="tagline">在 iPhone 上管理你自己架设的 Outline 服务器。</p>
+    </div>
+  </section>
+
+  <div class="badge" data-i="badge">⚠︎ 非官方 · 第三方开源客户端，与 Outline / Jigsaw 无关</div>
+
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/chuanbei2026/manager-for-outline" data-i="ctaRepo">在 GitHub 查看源码 →</a>
+    <a class="btn ghost" href="https://getoutline.org/" data-i="ctaOutline">了解 Outline</a>
+  </div>
+
+  <h2 data-i="whatH">这是什么</h2>
+  <p class="lede" data-i="whatP">Outline(由 Jigsaw 开源)官方只提供桌面版的服务器管理器 Outline Manager。这是一个原生 iOS 客户端，直接对接 Outline 服务端(Shadowbox)那套开源管理 API，让你在手机上就能管理自己架设的 Outline 服务器。它<b>只是一个客户端</b>:不包含任何服务器、后端、账号、统计或追踪，也没有使用官方项目的任何源代码(自有代码以 MIT 许可开源)。密钥保存在 iOS Keychain，App 只和你自己的服务器通信。</p>
+
+  <h2 data-i="featH">能做什么</h2>
+  <ul class="feat">
+    <li><span class="mk">+</span><span data-i="f1"><b>访问密钥</b>:创建、重命名、删除 access key</span></li>
+    <li><span class="mk">+</span><span data-i="f2"><b>流量上限</b>:给单个密钥或整台服务器设数据配额</span></li>
+    <li><span class="mk">+</span><span data-i="f3"><b>分享</b>:以 ss:// 链接或二维码把密钥发出去</span></li>
+    <li><span class="mk">+</span><span data-i="f4"><b>用量</b>:查看每个密钥、每台服务器的流量</span></li>
+    <li><span class="mk">+</span><span data-i="f5"><b>多服务器</b>:在一个 App 里管理多台机器</span></li>
+    <li><span class="mk">+</span><span data-i="f6"><b>证书固定</b>:和官方 Outline Manager 相同的 TLS 固定做法</span></li>
+  </ul>
+
+  <h2 data-i="shotH">界面</h2>
+  <div class="shots">
+    <figure><img src="shots/02.png" alt="" loading="lazy"><figcaption data-i="s2">服务器列表</figcaption></figure>
+    <figure><img src="shots/03.png" alt="" loading="lazy"><figcaption data-i="s3">服务器详情与用量</figcaption></figure>
+    <figure><img src="shots/04.png" alt="" loading="lazy"><figcaption data-i="s4">新建访问密钥</figcaption></figure>
+    <figure><img src="shots/05.png" alt="" loading="lazy"><figcaption data-i="s5">密钥 ss:// 链接与二维码</figcaption></figure>
+  </div>
+
+  <footer>
+    <span data-i="foot">© 川贝 · 非官方，与 Outline / Jigsaw 无关</span>
+    <a href="/">chuanbei.dev</a>
+  </footer>
+</main>
+<script>
+(() => {
+  const en = {
+    title: "Manager for Outline · chuanbei.dev",
+    desc: "A native open-source iOS client to manage your own Outline (Shadowbox) servers from your phone: access keys, data limits, ss:// sharing and usage. Unofficial, not affiliated with Outline / Jigsaw.",
+    home: "Chuanbei's Corner",
+    tagline: "Manage your own Outline servers from your iPhone.",
+    badge: "⚠︎ Unofficial · a third-party open-source client, not affiliated with Outline / Jigsaw",
+    ctaRepo: "View source on GitHub →",
+    ctaOutline: "About Outline",
+    whatH: "What it is",
+    whatP: "Outline (open-sourced by Jigsaw) only ships a desktop server manager, Outline Manager. This is a native iOS client that talks directly to the open management API on the Outline server (Shadowbox), so you can manage the Outline servers you run right from your phone. It is <b>just a client</b>: it adds no server, backend, account, analytics or tracking, and it uses none of the official project's source code (its own code is MIT-licensed). Keys live in the iOS Keychain, and the app only talks to your own servers.",
+    featH: "What it does",
+    f1: "<b>Access keys</b>: create, rename, delete access keys",
+    f2: "<b>Data limits</b>: cap data on a single key or a whole server",
+    f3: "<b>Share</b>: hand out keys as an ss:// link or a QR code",
+    f4: "<b>Usage</b>: see traffic per key and per server",
+    f5: "<b>Multi-server</b>: manage several servers in one app",
+    f6: "<b>Cert pinning</b>: the same TLS pinning the official Outline Manager uses",
+    shotH: "Screens",
+    s2: "Server list",
+    s3: "Server detail & usage",
+    s4: "Add an access key",
+    s5: "Key ss:// link & QR",
+    foot: "© Chuanbei · unofficial, not affiliated with Outline / Jigsaw"
+  };
+  const zh = {};
+  const q = s => document.querySelectorAll(s);
+  const desc = document.querySelector('meta[name="description"]');
+  q("[data-i]").forEach(el => zh[el.dataset.i] = el.innerHTML);
+  zh.title = document.title; zh.desc = desc.content;
+
+  function apply(lang) {
+    const t = lang === "en" ? en : zh;
+    document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+    document.title = t.title; desc.content = t.desc;
+    q("[data-i]").forEach(el => { if (t[el.dataset.i] != null) el.innerHTML = t[el.dataset.i]; });
+    q("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  }
+
+  let lang = new URLSearchParams(location.search).get("lang");
+  if (lang !== "zh" && lang !== "en") { try { lang = localStorage.getItem("lang"); } catch {} }
+  if (lang !== "zh" && lang !== "en") {
+    lang = (navigator.languages || [navigator.language]).some(l => /^zh/i.test(l)) ? "zh" : "en";
+  }
+  apply(lang);
+  q("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    apply(b.dataset.lang);
+    try { localStorage.setItem("lang", b.dataset.lang); } catch {}
+  }));
+})();
+</script>
+</body>
+</html>
