@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>川贝 · chuanbei.dev</title>
-<meta name="description" content="川贝做的几个小东西：岁月史书和 ForeignMenu 两个 App，好朋友的歌罗姬 KaraHime；山河纪和东京两张网页。">
+<meta name="description" content="川贝的小站，收录应用、开源项目、山河纪、东京，慢慢吃和中篇小说《前因后果》。">
 <meta name="theme-color" content="#2a1c10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,7 +148,21 @@ html[lang="en"] .label{letter-spacing:.2em}
           <p data-i="tkText">两个人的四天三晚：美食、街区、地标和交通。</p>
           <span class="go" data-i="tkGo">出发 →</span>
         </a>
-        <div class="soon" data-i-aria="soon" aria-label="未完待续"><b data-i="soon">未完待续</b><span data-i="soonSub">下一张网页在路上</span></div>
+        <a class="tile" href="/qianyin-houguo/" style="--accent:#efbe84">
+          <svg class="shot" viewBox="0 0 480 300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="300" fill="#f2e8d5"/>
+            <circle cx="385" cy="78" r="31" fill="#c95d40"/>
+            <path fill="#d1cbb6" d="M0 161 54 131 83 149 139 132 189 163 221 156 266 173 354 126 380 137 437 97 480 111V300H0Z"/>
+            <path fill="#99aaa0" d="M0 110 51 138 86 164 156 177 197 199 231 197 310 164 341 169 420 138 480 119V300H0Z"/>
+            <path fill="#52736c" d="M0 150 69 186 121 188 199 218 268 202 334 185 385 190 480 151V300H0Z"/>
+            <path fill="#f1dfbc" d="M237 211Q339 214 257 237T292 300H143Q69 267 218 237T237 211"/>
+            <path fill="#234b46" d="M0 184Q101 195 183 239L70 300H0ZM480 173Q408 196 278 247L409 300H480Z"/>
+            <text x="54" y="93" font-family="Noto Serif SC,Songti SC,serif" font-size="55" font-weight="900" letter-spacing="9" fill="#292c26">前因后果</text>
+          </svg>
+          <div class="head"><div class="name"><b data-i="storyName">前因后果</b><span data-i="storySub">中篇小说 · 全十五节</span></div></div>
+          <p data-i="storyText">师兄能推演将来，师弟能回看过去。十年后，两人受雇守同一封信。</p>
+          <span class="go" data-i="storyGo">开始阅读 →</span>
+        </a>
       </div>
     </section>
   </div>
@@ -159,7 +173,7 @@ html[lang="en"] .label{letter-spacing:.2em}
 (() => {
   const en = {
     title: "Chuanbei · chuanbei.dev",
-    desc: "Little things Chuanbei made: two iPhone apps, meHistory and ForeignMenu, a friend's Mac app KaraHime, and two web pages, Shanheji and Tokyo for two.",
+    desc: "Apps, open source, Shanheji, Tokyo for two, and Cause and Effect, a novella in Chinese.",
     bg: "Gulu writing a diary: a Shiba Inu court historian in an official's hat at a desk by the window",
     h1: "Chuanbei's Corner",
     lede: "Hello, traveler. I’m <em>Chuanbei</em><br>You found my little treasure trove! Let’s be friends",
@@ -179,7 +193,9 @@ html[lang="en"] .label{letter-spacing:.2em}
     tkName: "Tokyo, Slowly", tkSub: "Tokyo for two (Chinese)",
     tkText: "Four days, three nights for two: food, neighborhoods, landmarks and transit.",
     tkGo: "Go →",
-    soon: "To be continued", soonSub: "The next page is on its way",
+    storyName: "Cause and Effect", storySub: "Novella in Chinese · 15 chapters",
+    storyText: "One brother can see what might happen. The other can see what did. Ten years later, both are hired to guard the same letter.",
+    storyGo: "Read in Chinese →",
     foot: "© Chuanbei"
   };
   const zh = {};
