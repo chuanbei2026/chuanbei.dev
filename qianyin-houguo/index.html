@@ -26,6 +26,16 @@ footer{margin:3.7em auto 0;text-align:center;color:var(--red)}footer b{font-weig
 .home{display:inline-block;margin-top:1.45em;font:400 .72em/2 var(--ui);letter-spacing:.06em;color:var(--faint)}
 header{margin-top:1.4em}
 @media print{.home{display:none}}
+
+figure{margin:1.8em 0;break-inside:avoid}
+figure button{border:0;display:block;padding:0;width:100%;background:none;cursor:zoom-in}
+figure img{display:block;width:100%;height:auto}
+figure button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+dialog{padding:0;border:0;background:transparent;max-width:100vw;max-height:100dvh}
+dialog::backdrop{background:rgba(8,8,8,.91)}
+dialog img{display:block;max-width:100vw;max-height:100dvh;height:auto;cursor:zoom-out}
+dialog button{position:absolute;top:10px;right:10px;border:0;border-radius:50%;color:white;background:#262420c9;font:26px/42px sans-serif;width:42px;padding:0;cursor:pointer}
+html:has(dialog[open]){overflow:hidden}
 </style>
 </head>
 <body>
@@ -48,6 +58,7 @@ header{margin-top:1.4em}
 <p>“芯子，别过来，底下是空的！”</p>
 <p>这一回蔡芯看清了，罗卜确实张了嘴。脚下的石头跟着就塌了。幸好蔡芯一把拽住他的皮带，硬把他拖了上来。</p>
 <p>两人往后爬了好几步。碎石接连落水，好半天才停。</p>
+<figure id="art-cave"><button type="button" aria-label="放大《洞里》" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="1536" height="1024" src="cave.webp" alt="石梁塌了，蔡芯拽紧罗卜腰后的皮带。"></button></figure>
 <p>罗卜低头摸了摸身上。</p>
 <p>“我衣服怎么是干的？”</p>
 <p>“就一只脚掉下去，湿得了哪儿？”</p>
@@ -124,6 +135,7 @@ header{margin-top:1.4em}
 <p>“那不还得管他妈要钱？”</p>
 <p>老道把碗推还给他。</p>
 <p>“你这句话值两块，我这句少说值二十。吃吧。”</p>
+<figure id="art-master"><button type="button" aria-label="放大《师徒》" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="1536" height="1024" src="master.webp" alt="师父竖起两根手指，罗卜挠头，蔡芯端着饭碗偷笑。"></button></figure>
 <p>教蔡芯，师父就爱多问一句。</p>
 <p>有天晚上，蔡芯听见山下董家的狗叫，说他家在外头打工的儿子回来了。</p>
 <p>“怎么听出来的？”</p>
@@ -196,6 +208,7 @@ header{margin-top:1.4em}
 <p>周老板给他换了辆二八大杠。罗卜拆了师父一条旧棉裤，把前杠裹得又粗又软。蔡芯借了把扳手，蹲在车子另一边，想把车座再往下降一降。</p>
 <p>结果兄弟俩坐上去都够不着脚蹬，倒叫师父骑了三年。</p>
 <p>师父头一趟骑它下山，去买棉裤。</p>
+<figure id="art-bike"><button type="button" aria-label="放大《二八大杠》" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="1536" height="1024" src="bike.webp" alt="罗卜给车杠缠棉布，蔡芯在另一边举着扳手够车座。"></button></figure>
 <p>罗卜最爱接上山找师父的活，一趟一块五。他先去镇上三家麻将馆转一圈，十有八九能省下爬山的工夫。</p>
 <p>老道跟他商量，往后咱俩分一分。</p>
 <p>“我跑的腿，凭什么分你？”</p>
@@ -294,6 +307,7 @@ header{margin-top:1.4em}
 <p>等罗卜转过身，桥头已经让一排树挡住了。</p>
 <p>“他往哪头走的？”</p>
 <p>蔡芯没看见。</p>
+<figure id="art-bus"><button type="button" aria-label="放大《下山》" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="1536" height="1024" src="bus.webp" alt="蔡芯从长途车后窗看见师父还在桥头挥手。"></button></figure>
 <p>罗卜坐回去，在那头拆了信。</p>
 <p>“里面是张平安符。画得真难看。”</p>
 <p>蔡芯摸了摸信封，在背面摸到一道毛边。</p>
@@ -341,6 +355,7 @@ header{margin-top:1.4em}
 <p>隔壁一锤子下去，墙上豁开一个洞。那边开着一排样灯，光从洞里直照过来，蔡芯抬手挡了一下眼睛。</p>
 <p>罗卜等着他再问。等了半天，才听见他小声说：“下来吧，没事了。”</p>
 <p>他抬头一看，蔡芯在哄门顶上那只猫。</p>
+<figure id="art-cat"><button type="button" aria-label="放大《散伙》" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="1536" height="1024" src="cat.webp" alt="蔡芯仰头哄白猫下来，罗卜站在拆开的墙边。"></button></figure>
 <p>第二天，罗卜一个人上了船。</p>
 <p>岛上那老头满口金牙，跟人合张影收二十块。罗卜花了二十，照片寄回南门里，才想起那里已经是家灯具店了。</p>
 <h2 id="part2">下篇　长途</h2>
@@ -534,7 +549,7 @@ header{margin-top:1.4em}
 <p>罗卜把零数了两遍。每逢心里有事，他就喜欢把钱数清楚。这一点，他很像师父。</p>
 <p>回屋以后，蔡芯穿着西装趴在桌上睡着了，一只手还扣着饼干筒的提梁。罗卜这才看清，他后脑勺那一小块是条新长的疤。</p>
 <p>罗卜伸手过去，悬了一会儿，把照着蔡芯眼皮的那盏台灯转了个方向。</p>
-<figure style="margin:1.8em 0"><img loading="lazy" style="display:block;width:100%;height:auto" width="1536" height="1024" src="shouxin.jpg" alt="罗卜穿着道袍把灯转开。蔡芯穿着西装，手扣着饼干筒睡着了。"></figure>
+<figure id="art-shouxin"><button type="button" aria-label="放大《守信》" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="1536" height="1024" src="shouxin.jpg" alt="罗卜穿着道袍把灯转开。蔡芯穿着西装，手扣着饼干筒睡着了。"></button></figure>
 <h3 id="chapter9"><a href="#contents" title="返回目录">九</a></h3>
 <p>凌晨一点四十，蔡芯收到周彩莲发来的照片。</p>
 <p>一个穿千应蓝背心的小伙子，骑电瓶车停在周家店对面。</p>
@@ -641,6 +656,7 @@ header{margin-top:1.4em}
 <p>“芯子。”</p>
 <p>“手给我。”</p>
 <p>蔡芯从小毕胸前抽了支笔，抓住罗卜的手，在他掌心飞快地写了个字。挪到底下，才勾了两笔，两人同时发现这办法蠢得要命。</p>
+<figure id="art-palm"><button type="button" aria-label="放大《手心》" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="1536" height="1024" src="palm.webp" alt="蔡芯抓着罗卜的手，在他掌心写字。"></button></figure>
 <p>蔡芯一把掐住他的虎口。</p>
 <p>“宋姐的雨衣！左边有块补丁！”</p>
 <hr>
@@ -993,6 +1009,7 @@ header{margin-top:1.4em}
 <p>罗卜一直站在那儿。蔡芯走回他身边，也站到了能看见灯的地方。</p>
 <p>“站这儿像不像？”罗卜问。</p>
 <p>“像。”</p>
+<figure id="art-light"><button type="button" aria-label="放大《灯》" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="1536" height="1024" src="light.webp" alt="兄弟俩并肩站在竹林边，望着远处亮起来的一扇小窗。"></button></figure>
 <p>两人在院子里坐下，拆开带上来的卤菜。蔡芯忽然想起一件事。</p>
 <p>“他赶咱们走那天，信封上写的什么，我骗过你。”</p>
 <p>“哪一面？”</p>
@@ -1067,5 +1084,19 @@ const contents = document.getElementById('contents');
 document.querySelectorAll('a[href="#contents"]').forEach(link => {
   link.addEventListener('click', () => { contents.open = true; });
 });
+</script>
+<dialog aria-label="插画大图"><button type="button" aria-label="关闭大图">×</button></dialog>
+<script>
+const viewer = document.querySelector('dialog');
+document.querySelectorAll('figure button').forEach(button => {
+  button.addEventListener('click', () => {
+    const image = button.querySelector('img').cloneNode();
+    image.loading = 'eager';
+    viewer.append(image);
+    viewer.showModal();
+  });
+});
+viewer.addEventListener('click', () => viewer.close());
+viewer.addEventListener('close', () => viewer.querySelector('img')?.remove());
 </script>
 </body></html>
