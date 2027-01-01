@@ -159,7 +159,7 @@ function setFilm(){
  $('clipTitle').textContent=reflect?'邪能反噬 · 伤害按减伤后计算 · 8 秒':(extra?c.talents[t][0]:c.clip)+' · 8 秒'
 }
 function pick(j){selected[ix]=selected[ix]===j?-1:j;update();setFilm();display(defaultAction());$('tal').children[j].focus({preventScroll:true})}
-tabs.innerHTML=cards.map((c,j)=>'<button class="unit" style="--t:'+c.color+'" id="tab'+j+'" role="tab" aria-controls="proposal" aria-label="'+c.name+'" onclick="choose('+j+')"><img alt="" src="'+('Icons/'+c.file+'.webp?v=23legion')+'" ><span><b>'+c.name+'</b><small>'+c.cat+'</small></span><em>'+c.cost+'</em></button>').join('')
+tabs.innerHTML=cards.map((c,j)=>'<button class="unit" style="--t:'+c.color+'" id="tab'+j+'" role="tab" aria-controls="proposal" aria-label="'+c.name+'" onclick="choose('+j+')"><img alt="" src="'+('Icons/'+c.file+'.webp?v='+(c.key==='infernal'?'legion-portrait-24':'23legion'))+'" ><span><b>'+c.name+'</b><small>'+c.cat+'</small></span><em>'+c.cost+'</em></button>').join('')
 function choose(i){
  ix=i;$('bossRefs').hidden=i!==1;$('bossRefs').open=false;stop();film.pause();let c=cards[i];$('proposal').style.setProperty('--t',c.color);$('proposal').setAttribute('aria-labelledby','tab'+i)
  Array.from(tabs.children).forEach((el,j)=>{el.setAttribute('aria-selected',j===i);el.tabIndex=i===j?0:-1})
