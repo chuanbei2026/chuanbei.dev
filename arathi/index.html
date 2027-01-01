@@ -100,7 +100,7 @@ stances.forEach(btn=>btn.addEventListener('click',()=>{
 history.scrollRestoration='manual'
 function stop(){audio.pause();track=-1;Array.from($('voice').querySelectorAll('button')).forEach((b,j)=>{b.textContent='▶ '+['登场','技能','解说'][j];b.setAttribute('aria-pressed','false')})}
 audio.onended=stop;film.onplay=stop
-$('voice').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{let same=j===track;stop();if(same)return;film.pause();track=j;audio.src='Voice/'+tracks[j]+'.mp3?v=23legion';b.textContent='Ⅱ '+['登场','技能','解说'][j];b.setAttribute('aria-pressed','true');audio.play().catch(stop)})
+$('voice').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{let same=j===track;stop();if(same)return;film.pause();track=j;audio.src='Voice/'+tracks[j]+'.mp3?v=24meteor';b.textContent='Ⅱ '+['登场','技能','解说'][j];b.setAttribute('aria-pressed','true');audio.play().catch(stop)})
 function defaultAction(){return selected[ix]<0?0:[[1,2,1],[4,1,2],[2,3,4]][ix][selected[ix]]}
 function display(k){if(ready)$('figure').contentWindow.postMessage({type:'pick',i:ix,k,a:selected[ix]},'*')}
 window.addEventListener('message',e=>{if(e.source===$('figure').contentWindow&&e.data?.type==='figureReady'){ready=true;display(defaultAction())}})
@@ -172,11 +172,11 @@ function update(){
 function setFilm(){
  const c=cards[ix],t=selected[ix],reflect=ix===1&&t===2,dying=ix===1&&t===0,solid=ix===0&&t===2,extra=reflect||dying||solid||ix===2&&t>0,part=reflect?'-Reprisal':dying?'-Last-Stand':solid?'-Solid':extra?(t===1?'-Pulse':'-Split'):'',file=c.file+part
  if(film.dataset.file===file)return
- film.pause();film.dataset.file=file;film.poster='Clips/'+file+'.jpg?v=23legion';film.src='Clips/'+file+'.mp4?v=23legion';film.setAttribute('aria-label',c.name+'技能短片');film.load()
+ film.pause();film.dataset.file=file;film.poster='Clips/'+file+'.jpg?v=24meteor';film.src='Clips/'+file+'.mp4?v=24meteor';film.setAttribute('aria-label',c.name+'技能短片');film.load()
  $('clipTitle').textContent=reflect?'邪能反噬 · 伤害按减伤后计算 · 8 秒':(extra?c.talents[t][0]:c.clip)+' · 8 秒'
 }
 function pick(j){selected[ix]=selected[ix]===j?-1:j;update();setFilm();display(defaultAction());$('tal').children[j].focus({preventScroll:true})}
-tabs.innerHTML=cards.map((c,j)=>'<button class="unit" style="--t:'+c.color+'" id="tab'+j+'" role="tab" aria-controls="proposal" aria-label="'+c.name+'" onclick="choose('+j+')"><img alt="" src="'+('Icons/'+c.file+'.webp?v='+(c.key==='infernal'?'legion-portrait-24':'23legion'))+'" ><span><b>'+c.name+'</b><small>'+c.cat+'</small></span><em>'+c.cost+'</em></button>').join('')
+tabs.innerHTML=cards.map((c,j)=>'<button class="unit" style="--t:'+c.color+'" id="tab'+j+'" role="tab" aria-controls="proposal" aria-label="'+c.name+'" onclick="choose('+j+')"><img alt="" src="'+('Icons/'+c.file+'.webp?v='+(c.key==='infernal'?'legion-portrait-24':'24meteor'))+'" ><span><b>'+c.name+'</b><small>'+c.cat+'</small></span><em>'+c.cost+'</em></button>').join('')
 const miniButton=$('miniature'),pieceView=$('pieceView')
 miniButton.onclick=()=>{if(!$('pieceArt').hasAttribute('src'))$('pieceArt').src='Icons/Infernal-Mini.png';pieceView.showModal()}
 $('pieceClose').onclick=()=>pieceView.close()
@@ -193,5 +193,5 @@ function choose(i){
 }
 function fromHash(){choose(Math.max(0,cards.findIndex(c=>'#'+c.key===location.hash)))}
 tabs.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();choose(e.key==='Home'?0:e.key==='End'?2:(ix+(['ArrowRight','ArrowDown'].includes(e.key)?1:2))%3);tabs.children[ix].focus()}
-window.onhashchange=fromHash;fromHash();$('figure').src='Figures.html?v=23legion#'+ix
+window.onhashchange=fromHash;fromHash();$('figure').src='Figures.html?v=24meteor#'+ix
 </script></html>
