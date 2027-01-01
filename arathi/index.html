@@ -1,0 +1,173 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阿拉希 · 棋子提案</title><meta name="description" content="奥术镜像、恶魔卫士与地狱火的棋子提案。旋转模型，查看动作、技能短片与天赋。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 65% 0,#1b2b41,transparent 65%),#0b111c;color:#fff4df;font:15px/1.6 system-ui,"PingFang SC",sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;padding:0;background:none;border:none}button:focus-visible,a:focus-visible{outline:3px solid #ffe59f;outline-offset:3px}h1,h2,p{margin:0}h2{font-size:16px;letter-spacing:1px}small{color:#a7b8ce;font-size:12px}header,main{width:min(1190px,94%);margin:auto}header{height:62px;border-bottom:1px solid #ffffff1c;display:flex;gap:12px;align-items:center;font-size:17px;font-weight:650;letter-spacing:2px}header svg{width:28px}
+main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;padding:21px 0 26px}aside{align-self:start;position:sticky;top:16px}aside h2{margin-bottom:12px}#tabs{display:grid;gap:11px}
+.unit{position:relative;background:#152032;border:1px solid #34455c;display:flex;align-items:center;text-align:left;gap:9px;border-radius:14px;padding:7px 9px 8px 5px}.unit:hover{background:#203249}.unit[aria-selected=true]{color:var(--t);border-color:var(--t);background:linear-gradient(103deg,color-mix(in srgb,var(--t) 20%,#101b2a),#162337);box-shadow:inset 3px 0 var(--t)}.unit img{width:89px;height:89px;object-fit:contain;filter:drop-shadow(0 5px 4px #080e1c88)}.unit b{display:block;font-size:18px;letter-spacing:1px}.unit em{font:700 15px/24px Georgia;width:25px;text-align:center;color:#ffe29a;position:absolute;right:9px;top:9px;background:#392f27;border:1px solid #986f39;border-radius:50%}
+#proposal{min-width:0;display:flex;flex-direction:column;gap:13px}
+.panel{border:1px solid #334358;background:#131e2ee8;border-radius:16px;overflow:hidden}
+.intro{padding:18px 23px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 20px;background:linear-gradient(110deg,#172439,color-mix(in srgb,var(--t) 9%,#0e1727))}.title{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.title small{font-size:14px;color:var(--t)}h1{font:700 32px/1.25 "Songti SC",serif;letter-spacing:2px}.stat{display:flex;gap:0}.stat div{text-align:center;padding:0 14px;border-left:1px solid #ffffff20;white-space:nowrap}.stat div:last-child{padding-right:0}.stat b{display:block;color:var(--t);font-size:17px;line-height:1.4}.intro p{grid-column:1/-1;color:#d6dfec;border-top:1px solid #ffffff1c;padding-top:11px;font-size:14px;line-height:1.8}.intro p b{color:var(--t);margin-right:12px}
+#figure{display:block;width:100%;height:230px;border:none;background:linear-gradient(110deg,color-mix(in srgb,var(--t) 8%,#111c2c),#131e2e 68%)}.show{position:relative}.show small{position:absolute;left:13px;bottom:9px;font-size:11px;background:#101929bb;padding:2px 6px;border-radius:5px}
+.media{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.block{padding:15px 18px;min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:10px}video{display:block;width:100%;aspect-ratio:16/9;background:#060e19;border-radius:9px}.talent{border-radius:10px;background:#1a273a;display:block;text-align:left;padding:10px 12px;width:100%;border:1px solid #34455c;margin-top:8px}.talent b{font-size:14px;display:block}.talent b:before{content:'◇';color:var(--t);margin-right:8px}.talent span{font-size:13px;line-height:1.6;display:block;color:#c3d1e4;margin-top:2px}.talent[aria-pressed=true],.talent:hover{border-color:var(--t)}.talent[aria-pressed=true]{background:color-mix(in srgb,var(--t) 9%,#131e2f)}.talent[aria-pressed=true] b:before{content:'◆'}#voice{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#voice button{font-size:13px;padding:4px 10px;border:1px solid #415674;border-radius:8px}#voice button[aria-pressed=true]{color:var(--t);border-color:var(--t)}#voice[hidden],small[hidden]{display:none}.level{padding:12px 19px;display:flex;gap:17px;align-items:center;flex-wrap:wrap;font-size:14px}.level b{color:var(--t)}.level span{color:#d6e1ef}
+@media(max-width:1080px){main{grid-template-columns:207px minmax(0,1fr);gap:15px}.unit img{width:71px;height:77px}.unit em{top:6px;right:6px;width:21px;line-height:20px;font-size:12px}.unit b{font-size:16px}.intro{grid-template-columns:1fr}.stat{justify-content:space-around}.stat div{flex:1;padding:0 5px}.stat div:first-child{border:none}.media{grid-template-columns:1.1fr 1fr}.block{padding:13px}.level{gap:10px}.talent{padding:8px}.title small{font-size:13px}}
+@media(max-width:875px){aside{position:static}aside h2{display:none}main{display:block;padding-top:13px}#tabs{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.unit{justify-content:center;padding:5px;gap:5px}.unit img{width:63px;height:68px}.unit small{display:block}.unit em{top:4px;right:6px}header{height:52px;font-size:15px}.stat b{font-size:15px}.intro{padding:14px 16px}h1{font-size:26px}}
+@media(max-width:660px){.unit{flex-direction:column;gap:0}.unit small{display:none}.unit b{font-size:15px}.media{display:flex;flex-direction:column;gap:11px}.intro p{font-size:13px}.stat div{padding:0 2px}.stat small{font-size:11px}.title{gap:9px}#figure{height:365px}.show small{bottom:auto;top:5px;left:6px}.level{gap:6px 13px;font-size:13px}#proposal{gap:11px}.stat b{font-size:14px}.level b{width:100%}}
+
+#bossPanel{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#35445b}
+#bossPanel[hidden],#figure[hidden]{display:none}
+#bossPanel section{min-width:0;background:#131f31;display:flex;flex-direction:column}
+#bossPanel .caption{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:6px 16px;gap:7px;flex-wrap:wrap;font-size:14px}
+#bossPanel .caption span{color:#a9bdd4;font-size:12px}
+#bossPanel .shot{position:relative;display:block;overflow:hidden;aspect-ratio:1.89;background:#0e2033;flex:auto}
+#bossPanel img{position:absolute;display:block;width:100%;height:100%;object-fit:cover;object-position:center 23%}
+#bossPanel .levelShot img{height:auto;top:-8.5%}
+#bossPanel .shot:after{content:"↗";position:absolute;right:10px;bottom:10px;color:#fff2d2;background:#0a1627bd;border-radius:50%;width:25px;height:25px;text-align:center;line-height:25px;opacity:0;transition:opacity .17s}
+#bossPanel .shot:is(:hover,:focus-visible):after{opacity:1}
+#stances{display:flex;gap:4px}#stances button{border:1px solid transparent;border-radius:7px;font-size:13px;color:#b8c9dd;padding:3px 9px}
+#stances button:hover{background:#253449}#stances button[aria-pressed=true]{background:#3a302a;color:#ffd294;border-color:#876541}
+.unit img{object-fit:cover;aspect-ratio:1;height:auto;border-radius:11px;border:1px solid #627088}.unit{padding:8px;gap:11px}.unit[aria-selected=true] img{border-color:var(--t)}@media(max-width:660px){.unit{padding:6px;gap:4px}.unit img{width:min(70px,18vw)}}
+@media(max-width:1080px){#bossPanel .caption{padding:6px 9px}#stances button{padding:3px 6px}#stances{gap:1px}}
+@media(max-width:740px){#bossPanel{grid-template-columns:1fr}#bossPanel .caption{padding:6px 12px}#bossPanel .shot{aspect-ratio:1.82}#bossPanel .levelShot img{top:-10%}}
+#level{display:block;padding:0;min-width:0}
+#level .level-top,#level .level-top>div{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#level .level-top{padding:14px 18px;flex-wrap:wrap;gap:10px}
+#level h2 small{margin-left:7px;letter-spacing:0;font-size:13px;font-weight:400}
+#level button{border:1px solid #384a63;padding:4px 13px;border-radius:7px;color:#b1bfd1;font-size:13px;font-variant-numeric:tabular-nums}
+#level button:hover,#level button[aria-pressed=true]{border-color:var(--t);color:var(--t);background:color-mix(in srgb,var(--t) 10%,#121d2c)}
+.level-scroll{width:100%;overflow-x:auto}
+#level table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;text-align:right}
+#level th,#level td{padding:8px 14px;border-top:1px solid #2b394e;line-height:1.38}
+#level th{font-size:13px;color:#aebfd5;background:#1d2b40;font-weight:500}
+#level td{color:#e0e9f6}
+#level tr:nth-child(even) td{background-color:#172436}
+#level td:first-child,#level th:first-child{position:sticky;left:0;text-align:center;background:#1b293c;border-right:1px solid #33445c;font-weight:600}
+#level td:first-child,#level .milestone td,#level .linked{color:var(--t)}
+#level .linked{background:color-mix(in srgb,var(--t) 7%,#182539)!important}
+#level p{color:#a6b6cb;border-top:1px solid #344258;padding:12px 18px;font-size:13px}
+@media(max-width:700px){#level .level-top{padding:12px}#level button{padding:5px 9px}#level th,#level td{padding:8px 11px;font-size:13px}#level p{padding:11px 12px}}
+#summons{display:flex;align-items:center;flex-wrap:wrap;grid-column:1/-1;gap:10px;font-size:14px;border-top:1px solid #ffffff18;padding-top:10px}
+#summons[hidden]{display:none}#summons label{color:#d9dfeb}#summons b{color:var(--t)}#summons output{margin-left:auto;color:var(--t);font-size:13px}
+#summons .step{display:flex;align-items:center;background:#101b2b;border:1px solid #536178;border-radius:8px;overflow:hidden}
+#summons button{width:33px;background:#293448;font-weight:bold;height:31px;font-size:17px}#summons button:disabled{color:#72809a;cursor:default}
+#summons input{background:transparent;color:#fff;font:600 15px system-ui;border:0;text-align:center;width:58px;appearance:textfield}
+#summons input::-webkit-inner-spin-button,#summons input::-webkit-outer-spin-button{appearance:none}
+@media(max-width:620px){#summons output{margin:0}#summons{gap:7px}}
+#figure{height:263px}#figure.large{height:min(60vh,520px)}#bossRefs summary{cursor:pointer;padding:9px 18px;font-size:12px;color:#bdd1e9;border-top:1px solid #35445b}#bossRefs[hidden]{display:none}
+@media(max-width:660px){#figure{height:385px}#figure.large{height:74vh}}</style>
+<header><svg viewBox="0 0 36 38" fill="none" stroke="#f2c47a" stroke-width="2"><path d="M18 2 34 12 18 22 2 12Z M2 19 18 29 34 19 M2 26 18 36 34 26"/><path d="M18 7 26 12 18 17 10 12Z" fill="#f2c47a"/></svg>阿拉希棋子工坊</header>
+<main><aside><h2>棋子提案</h2><div id="tabs" role="tablist" aria-label="选择棋子"></div></aside>
+<section id="proposal" role="tabpanel">
+<div class="panel intro"><div class="title"><h1 id="name"></h1><small id="category"></small></div><div class="stat" id="stats"></div><p id="desc"></p><div id="summons" hidden><b>军团集结</b><label for="count">本局召唤次数</label><div class="step"><button id="less" aria-label="减少召唤次数">−</button><input type="number" inputmode="numeric" value="1" id="count" step="1" min="1"><button id="more" aria-label="增加召唤次数">+</button></div><output id="bonus" aria-live="polite"></output></div></div>
+<div class="panel show"><iframe id="figure" title="棋子与动作展示"></iframe><details id="bossRefs" hidden><summary>赫洛德 · 原关卡截图</summary><div id="bossPanel">
+<section><div class="caption"><b>赫洛德 · 关卡造型</b><span>血色军械库　普通 · 9 级</span></div>
+<a class="shot levelShot" target="_blank" rel="noopener" href="Reference/Herod-Level.jpg" title="查看完整关卡截图"><img alt="赫洛德关卡造型，查看完整截图" src="Reference/Herod-Level.jpg"></a></section>
+<section><div class="caption"><b>实战截图</b><div role="group" aria-label="选择实战画面" id="stances"><button type="button" data-src="Reference/Herod-Battle.jpg" data-desc="赫洛德在血色军械库的首领位置持斧待机" aria-pressed="false" title="赫洛德在血色军械库的首领位置持斧待机">待机</button><button type="button" data-src="Reference/Herod-Stance.jpg" data-desc="赫洛德面向左路，斧刃指向接近的部队" aria-pressed="true" title="赫洛德面向左路，斧刃指向接近的部队">迎敌</button><button type="button" data-src="Reference/Herod-Combat.jpg" data-desc="赫洛德与前排单位交锋" aria-pressed="false" title="赫洛德与前排单位交锋">交锋</button><button type="button" data-src="Reference/Herod-Cleave.jpg" data-desc="两个近战目标同时显示 150 点伤害" aria-pressed="false" title="两个近战目标同时显示 150 点伤害">命中</button></div></div><a id="stanceLink" class="shot" href="Reference/Herod-Stance.jpg" target="_blank" rel="noopener" title="查看原图"><img id="stancePic" src="Reference/Herod-Stance.jpg" alt="赫洛德面向左路，斧刃指向接近的部队"></a></section></div></details></div>
+<div class="media"><div class="panel block"><div class="row"><h2>技能短片</h2><small id="clipTitle"></small></div><video controls preload="metadata" playsinline id="film"></video><div id="voice" hidden><small>合成样音</small><button>▶ 登场</button><button>▶ 技能</button><button>▶ 解说</button></div></div>
+<div class="panel block"><div class="row"><h2>天赋</h2><small>三选一</small></div><div id="tal"></div></div></div>
+<div class="level panel" id="level"></div>
+</section></main>
+<script>
+const cards=[
+{key:'mirror',file:'Mirror-Image',name:'奥术镜像',cat:'联盟 · 法术',cost:3,color:'#91d4ff',title:'群体镜像',clip:'群体分身',stats:[['4 格','半径'],['1','生命'],['30%','普攻继承'],['6 秒','持续']],text:'可在战场任意位置施放。范围内每个我方生物各生成一个脆弱镜像，受伤即碎。镜像不会再次被复制，也不触发登场效果。',talents:[['盗影','额外复制圈内的敌方生物，镜像为我方作战。'],['隐匿','镜像生成时获得 3 秒潜行。'],['凝实','镜像生命改为本体最大生命值的 20%，最低 1 点。']]},
+{key:'guard',file:'Felguard',name:'恶魔卫士',cat:'恶魔 · 近战',cost:4,color:'#ffc483',title:'军团顺劈',clip:'军团顺劈',stats:[['1120','生命'],['150','普攻'],['1.5 秒','间隔'],['100','秒伤'],['中速','移速']],text:'每第三次普攻改为顺劈，对前方 140°、半径 2.5 格内的地面敌人各造成 150 点物理伤害。切换目标保留计数。',talents:[['临终旋风','生命归零后继续留场 3 秒，持续施放旋风斩，随后阵亡。'],['军团集结','本局每召唤一次恶魔卫士，攻速和最大生命值各提高 10%，可叠加。'],['邪能反噬','将实际所受伤害的 20% 反弹给攻击者。普攻和顺劈造成伤害时获得 5% 吸血。']]},
+{key:'infernal',file:'Infernal',name:'地狱火',cat:'恶魔 · 空投',cost:6,color:'#b9ef82',title:'邪能陨落',clip:'空投与火圈',stats:[['1450','生命'],['180','普攻'],['2 秒','间隔'],['90','秒伤'],['缓慢','移速']],text:'化作绿色火球空投，预警 2 秒后落地，释放一次火圈。对半径 2.5 格内的敌方地面部队造成 100 点元素伤害。',talents:[['攻城','获得攻城特性，对建筑的普攻伤害翻倍。'],['烈焰脉冲','落地后每 4 秒再释放一次火圈。所有火圈命中时使敌人眩晕 2 秒。'],['碎裂重生','阵亡后分裂成两只小地狱火，各继承 50% 生命与普攻，不触发空投或再次分裂。']]}
+]
+const $=id=>document.getElementById(id),tabs=$('tabs'),film=$('film'),audio=new Audio(),selected=[-1,-1,-1],tracks=['rock-in','rock-skill','rock-guide']
+let ix=0,track=-1,ready=false
+const stances = document.querySelectorAll('#stances button')
+stances.forEach(btn=>btn.addEventListener('click',()=>{
+ stances.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+ $('stancePic').src=$('stanceLink').href=btn.dataset.src
+ $('stancePic').alt=btn.dataset.desc
+}))
+history.scrollRestoration='manual'
+function stop(){audio.pause();track=-1;Array.from($('voice').querySelectorAll('button')).forEach((b,j)=>{b.textContent='▶ '+['登场','技能','解说'][j];b.setAttribute('aria-pressed','false')})}
+audio.onended=stop;film.onplay=stop
+$('voice').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{let same=j===track;stop();if(same)return;film.pause();track=j;audio.src='Voice/'+tracks[j]+'.mp3?v=23legion';b.textContent='Ⅱ '+['登场','技能','解说'][j];b.setAttribute('aria-pressed','true');audio.play().catch(stop)})
+function defaultAction(){return selected[ix]<0?0:[[1,2,1],[4,1,2],[2,3,4]][ix][selected[ix]]}
+function display(k){if(ready)$('figure').contentWindow.postMessage({type:'pick',i:ix,k,a:selected[ix]},'*')}
+window.addEventListener('message',e=>{if(e.source===$('figure').contentWindow&&e.data?.type==='figureReady'){ready=true;display(defaultAction())}})
+window.addEventListener('message',e=>{if(e.source===$('figure').contentWindow&&e.data?.type==='expandFigure')$('figure').classList.toggle('large',!!e.data.on)})
+window.addEventListener('keydown',e=>{if(e.key==='Escape')$('figure').contentWindow.postMessage({type:'shrink'},'*')})
+let range=0,casts=1
+const stacks=()=>Math.min(casts,4)
+const buff=()=>1+stacks()/10
+const attackDelay=()=>Number((1.5/buff()).toFixed(3))
+function setCasts(n){
+ casts=Number.isSafeInteger(n)&&n>0?n:casts
+ $('count').value=casts;update()
+}
+$('less').onclick=()=>setCasts(casts-1);$('more').onclick=()=>setCasts(casts+1)
+$('count').oninput=e=>{let v=e.target.valueAsNumber;if(Number.isSafeInteger(v)&&v>=1){casts=v;update()}}
+$('count').onchange=e=>setCasts(e.target.valueAsNumber)
+const progressions=[{"headers":["等级","本体生命","镜像生命","凝实生命","本体普攻","镜像普攻"],"rows":[[1,1120,1,224,150,45],[2,1232,1,246,165,50],[3,1355,1,271,182,55],[4,1491,1,298,200,60],[5,1640,1,328,220,66],[6,1805,1,361,242,73],[7,1985,1,397,266,80],[8,2184,1,437,292,88],[9,2403,1,481,322,97],[10,2643,1,529,354,106],[11,2908,1,582,389,117],[12,3199,1,640,428,128],[13,3519,1,704,471,141],[14,3871,1,774,518,155],[15,4259,1,852,570,171],[16,4685,1,937,627,188],[17,5154,1,1031,690,207],[18,5670,1,1134,759,228],[19,6237,1,1247,835,251],[20,6861,1,1372,919,276],[21,7548,1,1510,1011,303],[22,8304,1,1661,1112,334],[23,9135,1,1827,1223,367],[24,10049,1,2010,1346,404],[25,11055,1,2211,1481,444],[26,12162,1,2432,1629,489],[27,13379,1,2676,1792,538],[28,14719,1,2944,1971,591],[29,16192,1,3238,2169,651],[30,17813,1,3563,2386,716]]},{"headers":["等级","生命","普攻","普攻秒伤","顺劈 / 目标"],"rows":[[1,1120,150,100.0,150],[2,1232,165,110.0,165],[3,1355,182,121.3,182],[4,1491,200,133.3,200],[5,1640,220,146.7,220],[6,1805,242,161.3,242],[7,1985,266,177.3,266],[8,2184,292,194.7,292],[9,2403,322,214.7,322],[10,2643,354,236.0,354],[11,2908,389,259.3,389],[12,3199,428,285.3,428],[13,3519,471,314.0,471],[14,3871,518,345.3,518],[15,4259,570,380.0,570],[16,4685,627,418.0,627],[17,5154,690,460.0,690],[18,5670,759,506.0,759],[19,6237,835,556.7,835],[20,6861,919,612.7,919],[21,7548,1011,674.0,1011],[22,8304,1112,741.3,1112],[23,9135,1223,815.3,1223],[24,10049,1346,897.3,1346],[25,11055,1481,987.3,1481],[26,12162,1629,1086.0,1629],[27,13379,1792,1194.7,1792],[28,14719,1971,1314.0,1971],[29,16192,2169,1446.0,2169],[30,17813,2386,1590.7,2386]]},{"headers":["等级","生命","普攻","普攻秒伤","火圈","小地狱火生命","小地狱火普攻","攻城伤害"],"rows":[[1,1450,180,90.0,100,725,90,360],[2,1595,198,99.0,110,798,99,396],[3,1755,218,109.0,121,878,109,436],[4,1930,240,120.0,133,965,120,480],[5,2124,264,132.0,146,1062,132,528],[6,2336,290,145.0,161,1168,145,580],[7,2570,319,159.5,177,1285,160,638],[8,2827,351,175.5,195,1414,176,702],[9,3110,386,193.0,215,1555,193,772],[10,3422,425,212.5,236,1711,213,850],[11,3764,467,233.5,260,1882,234,934],[12,4141,514,257.0,286,2071,257,1028],[13,4556,566,283.0,314,2278,283,1132],[14,5012,622,311.0,346,2506,311,1244],[15,5513,684,342.0,380,2757,342,1368],[16,6065,753,376.5,418,3033,377,1506],[17,6672,828,414.0,460,3336,414,1656],[18,7340,911,455.5,506,3670,456,1822],[19,8075,1002,501.0,557,4038,501,2004],[20,8883,1103,551.5,613,4442,552,2206],[21,9772,1213,606.5,674,4886,607,2426],[22,10750,1335,667.5,741,5375,668,2670],[23,11827,1468,734.0,816,5914,734,2936],[24,13010,1615,807.5,897,6505,808,3230],[25,14313,1777,888.5,987,7157,889,3554],[26,15745,1955,977.5,1086,7873,978,3910],[27,17321,2150,1075.0,1195,8661,1075,4300],[28,19055,2365,1182.5,1314,9528,1183,4730],[29,20963,2602,1301.0,1446,10482,1301,5204],[30,23061,2863,1431.5,1590,11531,1432,5726]]}]
+function levelTable(){
+ const chosen=selected[ix],row=progressions[ix]
+ const stacked=ix===1&&chosen===1
+ const labels=[...row.headers]
+ const values=ix===1&&chosen===2?row.rows.map(list=>[...list,list[2]/20]):stacked?row.rows.map(([lv,hp,hit])=>[lv,Math.round(hp*buff()),hit,Math.round(hit*buff()/1.5*10)/10,hit,attackDelay()]):row.rows
+ if(stacked)labels.push('间隔 / 秒')
+ if(ix===1&&chosen===2)labels.push('单次吸血 / 目标')
+ const sections=['1–10','11–20','21–30','全部']
+ const columns=ix===1&&chosen===2?[5]:stacked?[1,3,5]:ix===2&&chosen===2?[5,6]:ix===2&&chosen===0?[7]:ix===0&&chosen===2?[3]:[]
+ const hot=col=>columns.includes(col)?' class="linked"':''
+ const note=[
+ '以复制同级恶魔卫士为例。镜像继承本体 30% 普攻，凝实改为继承 20% 最大生命值。',
+ ix===1&&chosen===2?'吸血按每个目标受到的实际伤害计算，表中按未减伤估算。每受到 100 点伤害，向攻击者反弹 20 点。':stacked?'第 '+casts+' 次召唤 · 攻速和最大生命值各提高 '+(stacks()*10)+'%。普攻和顺劈的单次伤害保持不变。':'每 1.5 秒攻击一次。顺劈按每个目标的伤害计算。',
+ '每 2 秒攻击一次。小地狱火的数值按单只计算。攻城仅提高对建筑的普攻伤害。'
+ ][ix]
+ const data=values.map((list,j)=>'<tr data-page="'+Math.floor(j/10)+'"'+(j%10===9?' class="milestone"':'')+'>'+list.map((v,col)=>'<td'+hot(col)+'>'+v.toLocaleString('zh-CN',{maximumFractionDigits:col===5&&stacked?3:ix===1&&col===5?2:1})+'</td>').join('')+'</tr>').join('')
+ $('level').innerHTML='<div class="level-top"><h2>等级成长 <small>1–30 级</small></h2><div role="group" aria-label="显示等级">'+sections.map((s,j)=>'<button aria-pressed="false" onclick="chooseRange('+j+')">'+s+'</button>').join('')+'</div></div><div class="level-scroll"><table aria-label="'+cards[ix].name+'等级成长"><thead><tr>'+labels.map((v,i)=>'<th scope="col"'+hot(i)+'>'+v+'</th>').join('')+'</tr></thead><tbody>'+data+'</tbody></table></div><p>'+note+'</p>'
+ chooseRange(range)
+}
+function chooseRange(n){
+ range=n
+ $('level').querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(n===j)))
+ $('level').querySelectorAll('tr[data-page]').forEach(tr=>tr.hidden=n!==3&&+tr.dataset.page!==n)
+}
+
+function update(){
+ const c=cards[ix],a=selected[ix],stats=c.stats.map(x=>x.slice());let text=c.text
+ if(ix===0&&a===0)text=text.replace('每个我方生物','每个敌我生物').replace('脆弱镜像','为我方作战的脆弱镜像')
+ if(ix===0&&a===1)text=text.replace('受伤即碎','生成后潜行 3 秒，受伤即碎')
+ if(ix===0&&a===2){
+  stats[1]=['20%','生命继承']
+  text=text.replace('一个脆弱镜像，受伤即碎','一个镜像，拥有本体最大生命值的 20%，最低 1 点')
+ }
+ $('summons').hidden=ix!==1||a!==1
+ if(ix===1&&a===1){
+  stats[0][0]=String(Math.round(1120*buff()))
+  stats[2][0]=attackDelay()+' 秒'
+  stats[3][0]=String(Math.round(100*buff()))
+  $('less').disabled=casts<=1
+  $('bonus').textContent='攻速 +'+stacks()*10+'%　最大生命 +'+stacks()*10+'%'
+ }
+ if(ix===1&&a===0)text+='生命归零后持续施放旋风斩 3 秒，期间无法被治疗，随后阵亡。'
+ if(ix===1&&a===2)text+='受到伤害时反弹 20%，普攻和顺劈获得 5% 吸血。反伤不触发吸血。'
+ if(ix===2&&a===2)text+='阵亡后分裂成两只小地狱火，各有 725 点生命，普攻造成 90 点伤害。'
+ if(ix===2&&a===0){text+='普攻对建筑造成双倍伤害。'}
+ if(ix===2&&a===1)text+='之后每 4 秒再释放一次火圈。所有火圈命中时使敌人眩晕 2 秒。'
+ $('stats').innerHTML=stats.map(([v,n])=>'<div><b>'+v+'</b><small>'+n+'</small></div>').join('')
+ $('desc').innerHTML='<b>'+c.title+'</b>'+text
+ levelTable()
+ $('tal').innerHTML=c.talents.map(([name,detail],j)=>'<button class="talent" aria-pressed="'+(a===j)+'" onclick="pick('+j+')"><b>'+name+'</b><span>'+detail+'</span></button>').join('')
+}
+function setFilm(){
+ const c=cards[ix],t=selected[ix],reflect=ix===1&&t===2,dying=ix===1&&t===0,solid=ix===0&&t===2,extra=reflect||dying||solid||ix===2&&t>0,part=reflect?'-Reprisal':dying?'-Last-Stand':solid?'-Solid':extra?(t===1?'-Pulse':'-Split'):'',file=c.file+part
+ if(film.dataset.file===file)return
+ film.pause();film.dataset.file=file;film.poster='Clips/'+file+'.jpg?v=23legion';film.src='Clips/'+file+'.mp4?v=23legion';film.setAttribute('aria-label',c.name+'技能短片');film.load()
+ $('clipTitle').textContent=(extra?c.talents[t][0]:c.clip)+' · 8 秒'
+}
+function pick(j){selected[ix]=selected[ix]===j?-1:j;update();setFilm();display(defaultAction());$('tal').children[j].focus({preventScroll:true})}
+tabs.innerHTML=cards.map((c,j)=>'<button class="unit" style="--t:'+c.color+'" id="tab'+j+'" role="tab" aria-controls="proposal" aria-label="'+c.name+'" onclick="choose('+j+')"><img alt="" src="'+('Icons/'+c.file+'.webp?v=23legion')+'" ><span><b>'+c.name+'</b><small>'+c.cat+'</small></span><em>'+c.cost+'</em></button>').join('')
+function choose(i){
+ ix=i;$('bossRefs').hidden=i!==1;$('bossRefs').open=false;stop();film.pause();let c=cards[i];$('proposal').style.setProperty('--t',c.color);$('proposal').setAttribute('aria-labelledby','tab'+i)
+ Array.from(tabs.children).forEach((el,j)=>{el.setAttribute('aria-selected',j===i);el.tabIndex=i===j?0:-1})
+ $('name').textContent=c.name;$('category').textContent=c.cat+'　 /　'+c.cost+' 金';$('voice').hidden=i!==2
+ setFilm()
+ update();display(defaultAction());if(location.hash!=='#'+c.key)history.replaceState(null,'','#'+c.key);window.scrollTo(0,0)
+}
+function fromHash(){choose(Math.max(0,cards.findIndex(c=>'#'+c.key===location.hash)))}
+tabs.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();choose(e.key==='Home'?0:e.key==='End'?2:(ix+(['ArrowRight','ArrowDown'].includes(e.key)?1:2))%3);tabs.children[ix].focus()}
+window.onhashchange=fromHash;fromHash();$('figure').src='Figures.html?v=23legion#'+ix
+</script></html>
