@@ -3,14 +3,14 @@ const cards=[
  {name:'奥术镜像',key:'mirror',cost:3,radius:128,tag:'法术',desc:'范围内每个我方生物生成一个镜像，持续 6 秒，生命为 1，伤害为本体的 30%。'},
  {name:'恶魔卫士',key:'felguard',cost:5,hp:1120,hit:150,cd:1.5,speed:58,range:54,tag:'护甲',desc:'受到的物理伤害降低 50%。每第三次攻击改为前方 140° 顺劈。'},
  {name:'地狱火',key:'infernal',cost:6,hp:1450,hit:180,cd:2,speed:43.5,range:55,radius:80,tag:'空投',desc:'2 秒后落地，火圈对附近地面敌人造成 100 点元素伤害，不伤建筑。'},
- {name:'狗头人矿工',key:'kobold',cost:1,hp:120,hit:25,cd:1,speed:73,range:48,tag:'采矿',desc:'经过湖心两侧的金矿时停下采金。每挖到一块矿，获得 1 金。'}
+ {name:'狗头人矿工',key:'kobold',cost:1,hp:120,hit:25,cd:1,speed:73,range:48,tag:'采矿',desc:'经过外路边的金矿时停下采金。每挖到一块矿，获得 1 金。'}
 ]
 const rules={delay:5,tick:30,goldSeconds:2,maxGold:10,health:2200,limit:120,wingHealth:850,wingHit:66,mainHit:95,towerRange:175,towerInterval:1.25}
 const lanes=['左外路','左内路','右内路','右外路']
-const gate=team=>[375,team?83:887]
+const gate=team=>[375,team?98:882]
 const wingIndex=lane=>lane<2?1:2
 function buildTowers(team){
- return [gate(team),[190,team?264:706],[560,team?264:706]].map(([x,y],index)=>{
+ return [gate(team),[190,team?238:742],[560,team?238:742]].map(([x,y],index)=>{
   const hp=index?rules.wingHealth:rules.health
   return {x,y,team,index,base:true,hp,maxHp:hp,cd:0,blink:-1,c:{range:rules.towerRange,hit:index?rules.wingHit:rules.mainHit,cd:rules.towerInterval}}
  })
@@ -19,25 +19,21 @@ const wingTotal=side=>side.towers[1].hp+side.towers[2].hp
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 // Each row runs west to east. The two sides traverse the very same roads in opposite order.
 const rows=[
- [822,106,276,474,644],[742,99,277,473,651],[672,96,264,486,654],
- [592,86,270,480,664],[536,97,256,494,653],[485,94,255,495,656],
- [434,97,256,494,653],[378,86,270,480,664],[298,96,264,486,654],
- [228,99,277,473,651],[148,106,276,474,644]
+ [742,190,190,560,560],[674,183,197,553,567],[627,127,245,505,623],
+ [585,100,259,491,650],[540,93,262,488,657],[490,95,261,489,655],
+ [440,93,262,488,657],[395,100,259,491,650],[353,127,245,505,623],
+ [306,183,197,553,567],[238,190,190,560,560]
 ]
 const roads=lanes.map((_,lane)=>rows.map(row=>[row[lane+1],row[0]]))
 const spawn=roads.map(path=>path[2])
-const forks=[
- {row:3,from:0,to:1,name:'左侧入口'},{row:3,from:3,to:2,name:'右侧入口'},
- {row:5,from:1,to:2,name:'木桥西端'},{row:5,from:2,to:1,name:'木桥东端'},
- {row:7,from:1,to:0,name:'左侧出口'},{row:7,from:2,to:3,name:'右侧出口'}
-]
+const forks=[1,2,1,2].map((to,from)=>({row:5,from,to,name:['西桥外端','中桥西端','中桥东端','东桥外端'][from]}))
+const roadside={
+ mines:[{x:76,y:419},{x:674,y:561}],chests:[{x:277,y:561},{x:473,y:419}],
+ refillSeconds:15,orePerMine:2,chestGold:2,chestSeconds:30
+}
 const vertex=(lane,step,team)=>roads[lane][team?rows.length-1-step:step]
 const forkAt=(lane,step)=>forks.findIndex(f=>f.from===lane&&f.row===step)
-const approach=(lane,team)=>{
- const y=team?822:148,sign=lane<2?-1:1,finish=[]
- if(lane===0||lane===3)finish.push([375+sign*100,y])
- return [...finish,[375+sign*45,y+(team?16:-16)],gate(1-team)]
-}
+const approach=(lane,team)=>[...rearPath(lane,1-team).reverse(),gate(1-team)]
 // Read each junction exactly once. Crossing a connector never triggers its reverse arrow.
 function trace(lane,settings,team=0,fromMain=false){
  const points=fromMain?[gate(team),...rearPath(lane,team)]:[],visits=[lane]
@@ -48,10 +44,10 @@ function trace(lane,settings,team=0,fromMain=false){
  }
  return {points:points.concat(approach(lane,team)),visits}
 }
-const rearPath=(lane,team)=>[[lane<2?314:436,team?134:836]]
+const rearPath=(lane,team)=>[[lane<2?190:560,team?98:882]]
 const fromMain=(side,lane)=>side.towers[wingIndex(lane)].hp<=0
-const rearPad=(lane,team)=>[[200,286,464,550][lane],team?148:822]
-const reflect=(p,team)=>({x:p.x,y:team?970-p.y:p.y})
+const rearPad=(lane,team)=>[[195,280,470,555][lane],team?98:882]
+const reflect=(p,team)=>({x:p.x,y:team?Math.max(0,980-p.y):p.y})
 function nearestRoad(x,y){
  let best=Infinity,result
  for(let lane=0;lane<4;lane++)for(let i=0;i<10;i++){
@@ -66,7 +62,8 @@ class MirrorGame{
  constructor(notify=()=>{}){
   this.notify=notify;this.frame=0;this.time=0;this.started=false;this.over='';this.id=0
   this.queue=[];this.history=[];this.units=[];this.drops=[]
-  this.mines=[180,570].map(x=>({x,y:485,ore:2,next:0}))
+  this.mines=roadside.mines.map(m=>({...m,ore:roadside.orePerMine,next:0}))
+  this.chests=roadside.chests.map(c=>({...c,next:0,opened:-100}))
   this.sides=[0,1].map(team=>({gold:rules.maxGold,towers:buildTowers(team),get hp(){return this.towers[0].hp},switches:forks.map(()=>false),deck:[0,1,2,3],played:0}))
  }
  eligible(team,point){
@@ -173,7 +170,17 @@ class MirrorGame{
   while(this.queue.length&&this.queue[0].due<=this.frame)this.do(1,this.queue.shift())
   while(this.drops.length&&this.drops[0].due<=this.frame)this.land(this.drops.shift())
   this.units=this.units.filter(u=>!u.illusion||u.expires>this.frame)
-  for(const m of this.mines)if(m.ore<2&&this.frame>=m.next){m.ore++;m.next=this.frame+450}
+  for(const m of this.mines)if(m.ore<roadside.orePerMine&&this.frame>=m.next){m.ore++;m.next=this.frame+rules.tick*roadside.refillSeconds}
+  // A chest can be claimed once. Wait if both armies are standing beside it.
+  for(const chest of this.chests){
+   if(chest.next>this.frame)continue
+   const near=this.units.filter(u=>!u.illusion&&u.hp>0&&dist(u,chest)<51)
+   if(!near.length||near.some(u=>u.team!==near[0].team))continue
+   const u=near[0],owner=this.sides[u.team],before=owner.gold
+   owner.gold=Math.min(rules.maxGold,before+roadside.chestGold)
+   chest.next=this.frame+rules.tick*roadside.chestSeconds;chest.opened=this.time
+   this.notify('gold',{u,amount:owner.gold-before,chest})
+  }
   const changes=new Map(),moving=[]
   const change=(u,d)=>{
    const damage=u.type===1?Math.round(-d*.5):-d
@@ -205,12 +212,12 @@ class MirrorGame{
     else if(!wing.hp&&dist(u,keep)<=c.range+26)target=keep
    }
    if(!target&&u.type===3&&!u.illusion){
-    const mine=this.mines.find(m=>m.ore>0&&dist(u,m)<93)
+    const mine=this.mines.find(m=>m.ore>0&&dist(u,m)<53)
     if(mine){
      u.walking=false;u.mining=(u.mining||0)+1
      if(u.mining>=rules.tick){
       const owner=this.sides[u.team]
-      if(mine.ore===2)mine.next=this.frame+450
+      if(mine.ore===roadside.orePerMine)mine.next=this.frame+rules.tick*roadside.refillSeconds
       mine.ore--;u.mining=0;owner.gold=Math.min(rules.maxGold,owner.gold+1)
       this.notify('gold',{u})
      }
@@ -240,4 +247,4 @@ class MirrorGame{
   }
  }
 }
-if(typeof module!=='undefined')module.exports={MirrorGame,rules,cards,roads,forks,trace,vertex,gate,lanes,buildTowers,wingIndex,fromMain,nearestRoad,spawn,reflect}
+if(typeof module!=='undefined')module.exports={MirrorGame,rules,cards,roads,forks,trace,vertex,gate,lanes,buildTowers,wingIndex,fromMain,nearestRoad,spawn,reflect,roadside}

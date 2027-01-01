@@ -6,7 +6,7 @@ function asset(file){
 }
 const art=cards.map(c=>asset(c.key+'-card'))
 const actors=cards.map(c=>c.key==='mirror'?null:asset(c.key+'-motion'))
-const island=asset('island'),seal=asset('seal'),ore=asset('mine-motion'),meteor=asset('meteor-motion')
+const treasure=asset('chest'),seal=asset('seal'),ore=asset('mine-motion'),meteor=asset('meteor-motion')
 let aim=null,notice=''
 const cast=el('target')
 const towerArt=['keep-blue','keep-red','guard-blue','guard-red'].map(name=>{
@@ -20,8 +20,7 @@ const pads=lanes.map((name,lane)=>{
 const arrows=forks.map((f,i)=>{
  const btn=document.createElement('button'),[x,y]=vertex(f.from,f.row,0)
  btn.style.left=x/7.5+'%';btn.style.top=y/10+'%'
- btn.style.setProperty('--angle',f.to>f.from?'90deg':'-90deg')
- btn.innerHTML='<svg viewBox="0 0 38 38" aria-hidden="true"><path d="M19 2 35 18 26 18 26 34 12 34 12 18 3 18Z"/></svg>'
+ btn.dataset.turn=f.to>f.from?'right':'left'
  el('switches').append(btn);return btn
 })
 let preview=-1
@@ -49,8 +48,8 @@ function notify(kind,p){
  }
  if(kind==='finish'||kind==='route')return
  if(['ring','mirror','cleave','fallback','gold'].includes(kind)){
-  const a=p.u||p
-  fx.push({kind,x:a.x,y:a.y,start:game.time,angle:p.angle,color:kind==='gold'?'#ffe363':'#fee2a8',label:kind==='gold'?'+1 金':kind==='fallback'?'主塔出兵':''})
+  const a=p.chest||p.u||p
+  fx.push({kind,x:a.x,y:a.y,start:game.time,angle:p.angle,color:kind==='gold'?'#ffe363':'#fee2a8',label:kind==='gold'?(p.amount===0?'金币已满':'+'+(p.amount??1)+' 金'):kind==='fallback'?'主塔出兵':''})
   return
  }
  const {u,target,damage}=p
@@ -171,9 +170,10 @@ function ellipse(x,y,rx,ry,color,line=0){
  if(line){ctx.lineWidth=line;ctx.strokeStyle=color;ctx.stroke()}else{ctx.fillStyle=color;ctx.fill()}
 }
 function drawTower(t,now){
- const {x,y,hp,maxHp,team,index}=t
+ const {x,hp,maxHp,team,index}=t
+ const y=t.y-(index?19:22)
  const width=index?65:87
- if(index&&island.naturalWidth)ctx.drawImage(island,x-62,y-6,124,60)
+
  const img=towerArt[(index?2:0)+team],size=index?105:135
  const elapsed=now-(t.shotAt??-10)
  const step=hp?(elapsed<.72?Math.min(15,Math.floor(elapsed*10)+1):0):
@@ -186,7 +186,7 @@ function drawTower(t,now){
   ctx.restore()
  }
  if(!hp)return
- const top=y-(index?52:64)
+ const top=y-(index?50:62)
  ctx.fillStyle='#261b1a';ctx.fillRect(x-width/2-3,top-3,width+6,14)
  ctx.fillStyle=now-t.blink<.13?'#fff':teamColor[team];ctx.fillRect(x-width/2,top,width*hp/maxHp,8)
  ctx.fillStyle='#ffffff4d';ctx.fillRect(x-width/2,top,width*hp/maxHp,2)
@@ -196,11 +196,11 @@ function lakeLight(t){
  ctx.save()
  for(let i=0;i<8;i++){
   const phase=t*1.08+i*1.72
-  const x=374+Math.sin(phase)*10,y=328+i*5+Math.sin(phase*.7)*1.4
+  const x=374+Math.sin(phase)*10,y=350+i*4+Math.sin(phase*.7)*1.4
   ctx.globalAlpha=.18+.15*Math.sin(phase)
   ellipse(x,y,7+6*Math.cos(phase),.9,'#ffdfae')
  }
- for(const [x,y,offset] of [[556,307,0],[182,682,2.5],[370,594,5]]){
+ for(const [x,y,offset] of [[565,416,0],[182,562,2.5],[375,606,5]]){
   const k=(t+offset)%7
   if(k>=3)continue
   ctx.globalAlpha=.3*Math.sin(Math.PI*k/3)
@@ -228,10 +228,20 @@ function paint(){
  }
  for(const side of game.sides)for(const tower of side.towers)drawTower(tower,t)
  for(const m of game.mines){
-  if(island.naturalWidth)ctx.drawImage(island,m.x-31,m.y-8,62,31)
+  ellipse(m.x,m.y+4,24,8,"#29170755")
   if(ore.naturalWidth&&m.ore){
-   const sz=m.ore===1?35:48;ctx.drawImage(ore,m.x-sz/2,m.y-sz+10,sz,sz)
+   const sz=m.ore===1?45:59;ctx.drawImage(ore,m.x-sz/2,m.y-sz+10,sz,sz)
   }
+ }
+ for(const c of game.chests){
+  const age=t-c.opened,ready=game.frame>=c.next
+  if(!ready&&age>1.4)continue
+  const frame=ready?0:Math.min(7,Math.floor(age*16))
+  ctx.save()
+  if(!ready)ctx.globalAlpha=Math.min(1,(1.4-age)*2.5)
+  ellipse(c.x,c.y+4,20,7,'#2917077d')
+  if(treasure.naturalWidth)ctx.drawImage(treasure,frame*144,0,144,144,c.x-41,c.y-69,82,82)
+  ctx.restore()
  }
  if(aim&&!cast.hidden){
   const r=cards[selected].radius,color=selected===0?'#71dfff':'#a5ff58'
@@ -244,6 +254,10 @@ function paint(){
   ellipse(d.x,d.y,80*k,80*k,teamColor[d.team],4)
   if(meteor.naturalWidth)ctx.drawImage(meteor,d.x-55,d.y-58-Math.min(d.y,360)*k*k,110,110)
  }
+ arrows.forEach((btn,i)=>{
+  const [x,y]=vertex(i,5,0)
+  btn.classList.toggle('occupied',game.units.some(u=>Math.hypot(x-u.x,y+29-u.y)<54))
+ })
  const drawn=[]
  for(const u of [...game.units].sort((a,b)=>a.y-b.y)){
   let x=u.x,y=u.y
@@ -311,7 +325,7 @@ function at(ev){
 }
 cast.onpointermove=ev=>{aim=at(ev);paint()}
 cast.onpointerleave=()=>{aim=null;paint()}
-cast.onclick=ev=>{const point=ev.detail?at(ev):aim||{x:375,y:485};playCard(1,point)}
+cast.onclick=ev=>{const point=ev.detail?at(ev):aim||{x:375,y:490};playCard(1,point)}
 arrows.forEach((p,i)=>p.onclick=()=>{if(!paused&&game.issue('turn',i)){render();paint()}})
 for(let i=0;i<10;i++)el('meter').append(document.createElement('i'))
 el('again').onclick=reset

@@ -37,190 +37,190 @@
   "board": {
     "width": 750,
     "height": 1000,
-    "background": "lake.webp",
+    "background": "crossroads.webp",
     "paths": [
       [
         [
-          106,
-          822
-        ],
-        [
-          99,
+          190,
           742
         ],
         [
-          96,
-          672
+          183,
+          674
         ],
         [
-          86,
-          592
+          127,
+          627
         ],
         [
-          97,
-          536
+          100,
+          585
         ],
         [
-          94,
-          485
+          93,
+          540
         ],
         [
-          97,
-          434
+          95,
+          490
         ],
         [
-          86,
-          378
+          93,
+          440
         ],
         [
-          96,
-          298
+          100,
+          395
         ],
         [
-          99,
-          228
+          127,
+          353
         ],
         [
-          106,
-          148
+          183,
+          306
+        ],
+        [
+          190,
+          238
         ]
       ],
       [
         [
-          276,
-          822
-        ],
-        [
-          277,
+          190,
           742
         ],
         [
-          264,
-          672
+          197,
+          674
         ],
         [
-          270,
-          592
+          245,
+          627
         ],
         [
-          256,
-          536
+          259,
+          585
         ],
         [
-          255,
-          485
+          262,
+          540
         ],
         [
-          256,
-          434
+          261,
+          490
         ],
         [
-          270,
-          378
+          262,
+          440
         ],
         [
-          264,
-          298
+          259,
+          395
         ],
         [
-          277,
-          228
+          245,
+          353
         ],
         [
-          276,
-          148
+          197,
+          306
+        ],
+        [
+          190,
+          238
         ]
       ],
       [
         [
-          474,
-          822
-        ],
-        [
-          473,
+          560,
           742
         ],
         [
-          486,
-          672
+          553,
+          674
         ],
         [
-          480,
-          592
+          505,
+          627
         ],
         [
-          494,
-          536
+          491,
+          585
         ],
         [
-          495,
-          485
+          488,
+          540
         ],
         [
-          494,
-          434
+          489,
+          490
         ],
         [
-          480,
-          378
+          488,
+          440
         ],
         [
-          486,
-          298
+          491,
+          395
         ],
         [
-          473,
-          228
+          505,
+          353
         ],
         [
-          474,
-          148
+          553,
+          306
+        ],
+        [
+          560,
+          238
         ]
       ],
       [
         [
-          644,
-          822
-        ],
-        [
-          651,
+          560,
           742
         ],
         [
-          654,
-          672
+          567,
+          674
         ],
         [
-          664,
-          592
+          623,
+          627
         ],
         [
-          653,
-          536
+          650,
+          585
         ],
         [
-          656,
-          485
+          657,
+          540
         ],
         [
-          653,
-          434
+          655,
+          490
         ],
         [
-          664,
-          378
+          657,
+          440
         ],
         [
-          654,
-          298
+          650,
+          395
         ],
         [
-          651,
-          228
+          623,
+          353
         ],
         [
-          644,
-          148
+          567,
+          306
+        ],
+        [
+          560,
+          238
         ]
       ]
     ],
@@ -229,8 +229,7 @@
       "左内路",
       "右内路",
       "右外路"
-    ],
-    "platform": "island.webp"
+    ]
   },
   "cards": [
     {
@@ -282,58 +281,46 @@
       "speed": 73,
       "range": 48,
       "tag": "采矿",
-      "desc": "经过湖心两侧的金矿时停下采金。每挖到一块矿，获得 1 金。",
+      "desc": "经过外路边的金矿时停下采金。每挖到一块矿，获得 1 金。",
       "image": "kobold-card.webp",
       "motion": "kobold-motion.webp"
     }
   ],
-  "version": "2.9",
+  "version": "3.0",
   "switches": [
     {
-      "row": 3,
+      "row": 5,
       "from": 0,
       "to": 1,
-      "name": "左侧入口"
-    },
-    {
-      "row": 3,
-      "from": 3,
-      "to": 2,
-      "name": "右侧入口"
+      "name": "西桥外端"
     },
     {
       "row": 5,
       "from": 1,
       "to": 2,
-      "name": "木桥西端"
+      "name": "中桥西端"
     },
     {
       "row": 5,
       "from": 2,
       "to": 1,
-      "name": "木桥东端"
+      "name": "中桥东端"
     },
     {
-      "row": 7,
-      "from": 1,
-      "to": 0,
-      "name": "左侧出口"
-    },
-    {
-      "row": 7,
-      "from": 2,
-      "to": 3,
-      "name": "右侧出口"
+      "row": 5,
+      "from": 3,
+      "to": 2,
+      "name": "东桥外端"
     }
   ],
-  "timing": "On reaching each fork, take either the next point on the current lane or the lateral connector, then advance one row. Ignore the reverse switch at the far end of a connector.",
+  "timing": "One switch per lane, at the lake crossing. Commit on arrival. No second decision on the far side of a bridge.",
   "defenses": [
     [
       {
         "team": 0,
         "index": 0,
         "x": 375,
-        "y": 887,
+        "y": 882,
         "hp": 2200,
         "lanes": [],
         "attack": {
@@ -347,7 +334,7 @@
         "team": 0,
         "index": 1,
         "x": 190,
-        "y": 706,
+        "y": 742,
         "hp": 850,
         "lanes": [
           1,
@@ -364,7 +351,7 @@
         "team": 0,
         "index": 2,
         "x": 560,
-        "y": 706,
+        "y": 742,
         "hp": 850,
         "lanes": [
           3,
@@ -383,7 +370,7 @@
         "team": 1,
         "index": 0,
         "x": 375,
-        "y": 83,
+        "y": 98,
         "hp": 2200,
         "lanes": [],
         "attack": {
@@ -397,7 +384,7 @@
         "team": 1,
         "index": 1,
         "x": 190,
-        "y": 264,
+        "y": 238,
         "hp": 850,
         "lanes": [
           1,
@@ -414,7 +401,7 @@
         "team": 1,
         "index": 2,
         "x": 560,
-        "y": 264,
+        "y": 238,
         "hp": 850,
         "lanes": [
           3,
@@ -451,35 +438,50 @@
   "deployment": {
     "forwardPads": [
       [
-        96,
-        672
+        127,
+        627
       ],
       [
-        264,
-        672
+        245,
+        627
       ],
       [
-        486,
-        672
+        505,
+        627
       ],
       [
-        654,
-        672
+        623,
+        627
       ]
     ],
     "fallback": "At execution time, if the relevant forward tower has fallen, deploy the Felguard or Kobold at the main tower and march down the originally chosen lane.",
-    "echo": "Reflect target coordinates across y=485 for Arcane Mirror and Infernal. Replay commands are guaranteed even if mining income differs.",
+    "echo": "Reflect targets around y=490. Replicate all commands even if collection income differs."
+  },
+  "roadside": {
     "mines": [
       {
-        "x": 180,
-        "y": 485
+        "x": 76,
+        "y": 419
       },
       {
-        "x": 570,
-        "y": 485
+        "x": 674,
+        "y": 561
       }
     ],
+    "chests": [
+      {
+        "x": 277,
+        "y": 561
+      },
+      {
+        "x": 473,
+        "y": 419
+      }
+    ],
+    "refillSeconds": 15,
     "orePerMine": 2,
-    "refillSeconds": 15
+    "chestGold": 2,
+    "chestSeconds": 30,
+    "collection": "Only a real miner extracts ore. Non-illusion troops open a chest unless contested. Each pickup respects the gold cap."
   }
 }
