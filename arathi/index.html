@@ -69,9 +69,12 @@ main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;padding:21p
 #pieceView a{color:#cdf591;text-decoration:none;font-size:14px}
 #pieceView a:hover{text-decoration:underline}
 @media(max-width:660px){#miniature img{width:62px;height:62px}.title:has(#miniature:not([hidden])){grid-template-columns:64px 1fr}}
+header .sections{margin-left:auto;display:flex;gap:4px;letter-spacing:0;font-size:14px}.sections a,.levelLink{text-decoration:none;color:#aec4dc}.sections a{padding:6px 13px;border-radius:8px}.sections a:hover,.sections a[aria-current]{background:#273851;color:#ffda8c}
+.levelLink{display:flex;align-items:center;margin-top:24px;padding:9px;background:linear-gradient(115deg,#312746,#172139);gap:12px;border-radius:14px;border:1px solid #625474}.levelLink img{border-radius:9px;width:64px;height:64px;object-fit:cover}.levelLink b{display:block;font-size:17px;color:#f3e5ff}.levelLink small{color:#d8bafd}.levelLink strong{margin-left:auto;padding-right:5px;font-size:23px;color:#d4afef}.levelLink:hover{border-color:#c7a0fa}
+#tal .talent{display:grid;align-items:center;grid-template-columns:51px 1fr;column-gap:12px;row-gap:1px;padding:9px 10px}#tal .talent img{grid-row:1/3;width:51px;height:51px;clip-path:polygon(14% 0,86% 0,100% 14%,100% 86%,86% 100%,14% 100%,0 86%,0 14%)}#tal .talent b{align-self:end}#tal .talent span{align-self:start;margin:0}#tal .talent b:before{content:none}#tal .talent[aria-pressed=true] b{color:var(--t)}@media(max-width:875px){.levelLink{display:none}}@media(max-width:540px){header{gap:5px;letter-spacing:0;font-size:14px}header svg{width:21px}header .sections{font-size:12px;gap:1px}.sections a{padding:6px}}@media(max-width:359px){header svg{display:none}}
 </style>
-<header><svg viewBox="0 0 36 38" fill="none" stroke="#f2c47a" stroke-width="2"><path d="M18 2 34 12 18 22 2 12Z M2 19 18 29 34 19 M2 26 18 36 34 26"/><path d="M18 7 26 12 18 17 10 12Z" fill="#f2c47a"/></svg>阿拉希棋子工坊</header>
-<main><aside><h2>棋子提案</h2><div id="tabs" role="tablist" aria-label="选择棋子"></div></aside>
+<header><svg viewBox="0 0 36 38" fill="none" stroke="#f2c47a" stroke-width="2"><path d="M18 2 34 12 18 22 2 12Z M2 19 18 29 34 19 M2 26 18 36 34 26"/><path d="M18 7 26 12 18 17 10 12Z" fill="#f2c47a"/></svg>阿拉希棋子工坊<nav class="sections" aria-label="提案类型"><a aria-current="page" href="#mirror">棋子提案</a><a href="Mirrorfall/index.html">关卡提案</a></nav></header>
+<main><aside><h2>棋子提案</h2><div id="tabs" role="tablist" aria-label="选择棋子"></div><a class="levelLink" href="Mirrorfall/index.html"><img src="Mirrorfall/keep.webp" alt=""><span><small>关卡提案</small><b>镜湖回廊</b></span><strong>›</strong></a></aside>
 <section id="proposal" role="tabpanel">
 <div class="panel intro"><div class="title"><button hidden id="miniature" aria-label="查看地狱火棋子图" aria-haspopup="dialog"><img width="70" height="70" alt=""><span>棋子图 ↗</span></button><h1 id="name"></h1><small id="category"></small></div><div class="stat" id="stats"></div><p id="desc"></p><div id="summons" hidden><b>军团集结</b><label for="count">本局召唤次数</label><div class="step"><button id="less" aria-label="减少召唤次数">−</button><input type="number" inputmode="numeric" value="1" id="count" step="1" min="1"><button id="more" aria-label="增加召唤次数">+</button></div><output id="bonus" aria-live="polite"></output></div></div>
 <div class="panel show"><iframe id="figure" title="棋子与动作展示"></iframe><details id="bossRefs" hidden><summary>赫洛德 · 原关卡截图</summary><div id="bossPanel">
@@ -86,7 +89,7 @@ main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;padding:21p
 <script>
 const cards=[
 {key:'mirror',file:'Mirror-Image',name:'奥术镜像',cat:'联盟 · 法术',cost:3,color:'#91d4ff',title:'群体镜像',clip:'群体分身',stats:[['4 格','半径'],['1','生命'],['30%','普攻继承'],['6 秒','持续']],text:'可在战场任意位置施放。范围内每个我方生物各生成一个脆弱镜像，受伤即碎。镜像不会再次被复制，也不触发登场效果。',talents:[['盗影','额外复制圈内的敌方生物，镜像为我方作战。'],['隐匿','镜像生成时获得 3 秒潜行。'],['凝实','镜像生命改为本体最大生命值的 20%，最低 1 点。']]},
-{key:'guard',file:'Felguard',name:'恶魔卫士',cat:'恶魔 · 近战 · 护甲',armor:0.5,cost:4,color:'#ffc483',title:'军团顺劈',clip:'军团顺劈',stats:[['1120','生命'],['150','普攻'],['1.5 秒','间隔'],['100','秒伤'],['中速','移速']],text:'每第三次普攻改为顺劈，对前方 140°、半径 2.5 格内的地面敌人各造成 150 点物理伤害。切换目标保留计数。',talents:[['临终旋风','生命归零后继续留场 3 秒，持续施放旋风斩，随后阵亡。'],['军团集结','本局每召唤一次恶魔卫士，攻速和最大生命值各提高 10%，可叠加。'],['邪能反噬','将实际所受伤害的 20% 反弹给攻击者。普攻和顺劈造成伤害时获得 5% 吸血。']]},
+{key:'guard',file:'Felguard',name:'恶魔卫士',cat:'恶魔 · 近战 · 护甲',armor:0.5,cost:5,color:'#ffc483',title:'军团顺劈',clip:'军团顺劈',stats:[['1120','生命'],['150','普攻'],['1.5 秒','间隔'],['100','秒伤'],['中速','移速']],text:'每第三次普攻改为顺劈，对前方 140°、半径 2.5 格内的地面敌人各造成 150 点物理伤害。切换目标保留计数。',talents:[['临终旋风','生命归零后继续留场 3 秒，持续施放旋风斩，随后阵亡。'],['军团集结','本局每召唤一次恶魔卫士，攻速和最大生命值各提高 10%，可叠加。'],['邪能反噬','将实际所受伤害的 20% 反弹给攻击者。普攻和顺劈造成伤害时获得 5% 吸血。']]},
 {key:'infernal',file:'Infernal',name:'地狱火',cat:'恶魔 · 空投',cost:6,color:'#b9ef82',title:'邪能陨落',clip:'空投与火圈',stats:[['1450','生命'],['180','普攻'],['2 秒','间隔'],['90','秒伤'],['缓慢','移速']],text:'化作绿色火球空投，预警 2 秒后落地，释放一次火圈。对半径 2.5 格内的敌方地面部队造成 100 点元素伤害。',talents:[['攻城','获得攻城特性，对建筑的普攻伤害翻倍。'],['烈焰脉冲','落地后每 4 秒再释放一次火圈。所有火圈命中时使敌人眩晕 2 秒。'],['碎裂重生','阵亡后分裂成两只小地狱火，各继承 50% 生命与普攻，不触发空投或再次分裂。']]}
 ]
 const $=id=>document.getElementById(id),tabs=$('tabs'),film=$('film'),audio=new Audio(),selected=[-1,-1,-1],tracks=['rock-in','rock-skill','rock-guide']
@@ -143,6 +146,7 @@ function chooseRange(n){
  $('level').querySelectorAll('tr[data-page]').forEach(tr=>tr.hidden=n!==3&&+tr.dataset.page!==n)
 }
 
+const symbols=[['theft','veil','solid'],['whirl','rally','reprisal'],['siege','pulse','split']]
 function update(){
  const c=cards[ix],a=selected[ix],stats=c.stats.map(x=>x.slice());let text=c.text
  if(ix===0&&a===0)text=text.replace('每个我方生物','每个敌我生物').replace('脆弱镜像','为我方作战的脆弱镜像')
@@ -167,7 +171,7 @@ function update(){
  $('stats').innerHTML=stats.map(([v,n])=>'<div><b>'+v+'</b><small>'+n+'</small></div>').join('')
  $('desc').innerHTML=(c.armor?'<b>护甲</b>受到的物理伤害降低 '+(100*c.armor)+'%，元素伤害不变。<br>':'')+'<b>'+c.title+'</b>'+text
  levelTable()
- $('tal').innerHTML=c.talents.map(([name,detail],j)=>'<button class="talent" aria-pressed="'+(a===j)+'" onclick="pick('+j+')"><b>'+name+'</b><span>'+detail+'</span></button>').join('')
+ $('tal').innerHTML=c.talents.map(([name,detail],j)=>'<button class="talent" aria-pressed="'+(a===j)+'" onclick="pick('+j+')"><img alt="" width="51" height="51" src="Icons/Talents/'+symbols[ix][j]+'.webp"><b>'+name+'</b><span>'+detail+'</span></button>').join('')
 }
 function setFilm(){
  const c=cards[ix],t=selected[ix],reflect=ix===1&&t===2,dying=ix===1&&t===0,solid=ix===0&&t===2,extra=reflect||dying||solid||ix===2&&t>0,part=reflect?'-Reprisal':dying?'-Last-Stand':solid?'-Solid':extra?(t===1?'-Pulse':'-Split'):'',file=c.file+part

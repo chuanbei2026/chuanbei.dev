@@ -1,0 +1,178 @@
+{
+  "name": "Mirrorfall",
+  "title": "镜湖回廊",
+  "boss": "千面镜",
+  "stage": "playable proposal",
+  "rules": {
+    "delay": 5,
+    "tick": 30,
+    "goldSeconds": 2,
+    "maxGold": 10,
+    "health": 2200,
+    "limit": 120
+  },
+  "goal": "Destroy the opposing keep, or lead in remaining keep health at timeout.",
+  "echo": {
+    "delayFrames": 150,
+    "mirrorAxisY": 470,
+    "commands": [
+      "card",
+      "turn"
+    ],
+    "independentActions": false,
+    "handSize": 4,
+    "deck": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "draw": "append played card to the back of the deck"
+  },
+  "switch": {
+    "x": 375,
+    "y": 470,
+    "timing": "First arrival at the midline",
+    "up": "Take the center route",
+    "right": "Restore 35% of max health",
+    "down": "Guard the friendly keep until redirected",
+    "left": "Increase attack by 35%"
+  },
+  "board": {
+    "width": 750,
+    "height": 1000,
+    "background": "board.webp",
+    "paths": [
+      [
+        [
+          171,
+          773
+        ],
+        [
+          125,
+          715
+        ],
+        [
+          96,
+          648
+        ],
+        [
+          88,
+          571
+        ],
+        [
+          91,
+          470
+        ]
+      ],
+      [
+        [
+          375,
+          712
+        ],
+        [
+          375,
+          470
+        ]
+      ],
+      [
+        [
+          579,
+          773
+        ],
+        [
+          625,
+          715
+        ],
+        [
+          654,
+          648
+        ],
+        [
+          662,
+          571
+        ],
+        [
+          659,
+          470
+        ]
+      ]
+    ]
+  },
+  "cards": [
+    {
+      "name": "赤尾斥候",
+      "cost": 2,
+      "hp": 290,
+      "hit": 66,
+      "cd": 0.76,
+      "speed": 104,
+      "range": 47,
+      "tag": "快攻",
+      "desc": "移动最快，适合抢在镜像出现前冲过路口。",
+      "image": "mini-0.webp"
+    },
+    {
+      "name": "星盾卫士",
+      "cost": 3,
+      "hp": 940,
+      "hit": 85,
+      "cd": 1.28,
+      "speed": 53,
+      "range": 50,
+      "tag": "前排",
+      "desc": "高生命值，在前排拦截敌人，保护后方射手。",
+      "image": "mini-1.webp"
+    },
+    {
+      "name": "暮色游侠",
+      "cost": 3,
+      "hp": 335,
+      "hit": 96,
+      "cd": 1.04,
+      "speed": 65,
+      "range": 166,
+      "tag": "远程",
+      "desc": "远距离射击，可以隔着水面支援另一条路。",
+      "image": "mini-2.webp"
+    },
+    {
+      "name": "破门山羊",
+      "cost": 4,
+      "hp": 870,
+      "hit": 128,
+      "cd": 1.4,
+      "speed": 71,
+      "range": 50,
+      "tag": "攻城",
+      "desc": "只攻击建筑，撞击敌方城门造成双倍伤害。",
+      "image": "mini-3.webp"
+    },
+    {
+      "name": "花芽医师",
+      "cost": 2,
+      "hp": 375,
+      "hit": 44,
+      "cd": 1.1,
+      "speed": 63,
+      "range": 124,
+      "tag": "治疗",
+      "desc": "优先为附近受伤的同伴恢复 95 生命，否则远程攻击。",
+      "image": "mini-4.webp"
+    },
+    {
+      "name": "雷光术士",
+      "cost": 4,
+      "hp": 460,
+      "hit": 148,
+      "cd": 1.62,
+      "speed": 57,
+      "range": 133,
+      "tag": "群攻",
+      "desc": "雷击目标，同时伤害其周围 85 范围内的敌人。",
+      "image": "mini-5.webp"
+    }
+  ]
+}
