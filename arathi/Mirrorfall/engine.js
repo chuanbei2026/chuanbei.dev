@@ -9,10 +9,10 @@ const cards=[
 ]
 const rules={delay:5,tick:30,goldSeconds:2,maxGold:10,health:2200,limit:120,wingHealth:850,wingHit:66,mainHit:95,towerRange:175,towerInterval:1.25}
 const lanes=['左外路','左内路','右内路','右外路']
-const gate=team=>[375,team?96:864]
+const gate=team=>[375,team?83:887]
 const wingIndex=lane=>lane<2?1:2
 function buildTowers(team){
- return [gate(team),[190,team?175:785],[560,team?175:785]].map(([x,y],index)=>{
+ return [gate(team),[190,team?126:844],[560,team?126:844]].map(([x,y],index)=>{
   const hp=index?rules.wingHealth:rules.health
   return {x,y,team,index,base:true,hp,maxHp:hp,cd:0,blink:-1,c:{range:rules.towerRange,hit:index?rules.wingHit:rules.mainHit,cd:rules.towerInterval}}
  })
@@ -21,10 +21,10 @@ const wingTotal=side=>side.towers[1].hp+side.towers[2].hp
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 // Each row runs west to east. The two sides traverse the very same roads in opposite order.
 const rows=[
- [803,110,277,473,640],[741,103,271,479,647],[666,87,258,492,663],
- [589,80,273,477,670],[535,84,260,490,666],[480,96,253,497,654],
- [425,84,260,490,666],[371,80,273,477,670],[294,87,258,492,663],
- [219,103,271,479,647],[157,110,277,473,640]
+ [822,106,276,474,644],[742,99,277,473,651],[672,96,264,486,654],
+ [592,86,270,480,664],[536,97,256,494,653],[485,94,255,495,656],
+ [434,97,256,494,653],[378,86,270,480,664],[298,96,264,486,654],
+ [228,99,277,473,651],[148,106,276,474,644]
 ]
 const roads=lanes.map((_,lane)=>rows.map(row=>[row[lane+1],row[0]]))
 const spawn=roads.map(path=>path[0])
@@ -36,7 +36,7 @@ const forks=[
 const vertex=(lane,step,team)=>roads[lane][team?rows.length-1-step:step]
 const forkAt=(lane,step)=>forks.findIndex(f=>f.from===lane&&f.row===step)
 const approach=(lane,team)=>{
- const y=team?803:157,sign=lane<2?-1:1,finish=[]
+ const y=team?822:148,sign=lane<2?-1:1,finish=[]
  if(lane===0||lane===3)finish.push([375+sign*100,y])
  return [...finish,[375+sign*45,y+(team?16:-16)],gate(1-team)]
 }

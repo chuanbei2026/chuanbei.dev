@@ -2,8 +2,8 @@
 const el=id=>document.getElementById(id)
 const ctx=el('canvas').getContext('2d')
 const art=cards.map((c,i)=>{const img=new Image();img.src='mini-'+i+'.webp';img.onload=()=>paint();return img})
-const towerArt=['blue','red','blue-ruin','red-ruin'].map(name=>{
- const img=new Image();img.onload=()=>paint();img.src='tower-'+name+'.webp';return img
+const towerArt=['keep-blue','keep-red','guard-blue','guard-red'].map(name=>{
+ const img=new Image();img.onload=()=>paint();img.src=name+'.webp';return img
 })
 const pads=lanes.map((name,lane)=>{
  const btn=document.createElement('button')
@@ -42,7 +42,9 @@ function notify(kind,p){
  }
  if(kind==='finish'||kind==='route')return
  const {u,target,healing,damage}=p
+ if(u.base&&kind==='strike')u.shotAt=game.time
  if(kind==='death'&&u.base){
+  u.fellAt=game.time
   fx.push({kind:'ruin',x:u.x,y:u.y,start:game.time,color:'#ffdc9e',label:['主塔摧毁','左塔摧毁','右塔摧毁'][u.index]})
   return
  }
@@ -117,7 +119,7 @@ function render(){
   })
   setText('redWay',b.switches.some(Boolean)?'已转向 '+b.switches.filter(Boolean).length+' 处':'各路直行')
   el('pause').disabled=done||!game.started;setText('pause',paused?'继续':'暂停')
-  el('mask').hidden=!lock
+  el('mask').hidden=!lock||(done&&(!a.hp||!b.hp))
   if(lock){
    setText('result',game.over||'已暂停')
    setText('score','主塔　'+a.hp+' 对 '+b.hp+'\n侧塔合计　'+wingTotal(a)+' 对 '+wingTotal(b))
@@ -147,25 +149,46 @@ function ellipse(x,y,rx,ry,color,line=0){
 }
 function drawTower(t,now){
  const {x,y,hp,maxHp,team,index}=t
- const width=index?68:86
- if(index){
-  const img=towerArt[team+(hp?0:2)]
-  ellipse(x,y+11,35,12,'#29170760')
-  if(img.naturalWidth){
-   const h=width*img.naturalHeight/img.naturalWidth
-   ctx.drawImage(img,x-width/2,y+19-h,width,h)
-  }
+ const width=index?65:87
+ const img=towerArt[(index?2:0)+team],size=index?105:135
+ const elapsed=now-(t.shotAt??-10)
+ const step=hp?(elapsed<.72?Math.min(15,Math.floor(elapsed*10)+1):0):
+  Math.min(31,16+Math.floor((now-t.fellAt)*(index?16:8)))
+ ellipse(x,y+size*.23,size*.30,size*.15,'#29170765')
+ if(img.naturalWidth){
+  ctx.save()
+  ctx.shadowColor='#0b142883';ctx.shadowBlur=4;ctx.shadowOffsetX=2;ctx.shadowOffsetY=4
+  ctx.drawImage(img,step%8*192,Math.floor(step/8)*192,192,192,x-size/2,y-size/2,size,size)
+  ctx.restore()
  }
  if(!hp)return
- const top=index?y-85:(team?36:839)
+ const top=y-(index?52:64)
  ctx.fillStyle='#261b1a';ctx.fillRect(x-width/2-3,top-3,width+6,14)
  ctx.fillStyle=now-t.blink<.13?'#fff':teamColor[team];ctx.fillRect(x-width/2,top,width*hp/maxHp,8)
  ctx.fillStyle='#ffffff4d';ctx.fillRect(x-width/2,top,width*hp/maxHp,2)
 }
+function lakeLight(t){
+ // Narrow bands of moonlight and two intermittent rings stay inside the lake surface.
+ ctx.save()
+ for(let i=0;i<8;i++){
+  const phase=t*1.08+i*1.72
+  const x=374+Math.sin(phase)*10,y=328+i*5+Math.sin(phase*.7)*1.4
+  ctx.globalAlpha=.18+.15*Math.sin(phase)
+  ellipse(x,y,7+6*Math.cos(phase),.9,'#ffdfae')
+ }
+ for(const [x,y,offset] of [[556,307,0],[182,682,2.5],[370,594,5]]){
+  const k=(t+offset)%7
+  if(k>=3)continue
+  ctx.globalAlpha=.3*Math.sin(Math.PI*k/3)
+  ellipse(x,y,3+k*10,1.6+k*4.4,'#aeddf7',1.5)
+ }
+ ctx.restore()
+}
 function paint(){
  if(!game)return
- const t=game.time
+ const t=game.time+(game.fade||0)
  ctx.setTransform(1.5,0,0,1.5,0,0);ctx.clearRect(0,0,750,1000)
+ lakeLight(t)
  if(!game.over){
   const lines=preview>=0?[trace(preview,game.sides[0].switches).points]:[]
   if(preview<0)forks.forEach((f,i)=>{
@@ -244,6 +267,11 @@ function loop(now){
    while(lag>=1){game.step();lag--}
    render();paint()
   }
+ }
+ if(game.over&&el('mask').hidden&&!el('help').open&&!document.hidden){
+  game.fade=(game.fade||0)+Math.min(.12,Math.max(0,now-last)/1000)
+  paint()
+  if(game.fade>=2.05)el('mask').hidden=false
  }
  last=now;requestAnimationFrame(loop)
 }
