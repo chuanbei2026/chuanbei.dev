@@ -29,9 +29,7 @@
       0,
       1,
       2,
-      3,
-      4,
-      5
+      3
     ],
     "draw": "append played card to the back of the deck",
     "mirror": "Reflect along the road graph. Preserve lane, junction index and exit choice, reverse row order."
@@ -231,83 +229,65 @@
       "左内路",
       "右内路",
       "右外路"
-    ]
+    ],
+    "platform": "island.webp"
   },
   "cards": [
     {
-      "name": "赤尾斥候",
-      "cost": 2,
-      "hp": 290,
-      "hit": 66,
-      "cd": 0.76,
-      "speed": 104,
-      "range": 47,
-      "tag": "快攻",
-      "desc": "移动最快，适合抢在镜像出现前冲过路口。",
-      "image": "mini-0.webp"
-    },
-    {
-      "name": "星盾卫士",
+      "name": "奥术镜像",
+      "key": "mirror",
       "cost": 3,
-      "hp": 940,
-      "hit": 85,
-      "cd": 1.28,
-      "speed": 53,
-      "range": 50,
-      "tag": "前排",
-      "desc": "高生命值，在前排拦截敌人，保护后方射手。",
-      "image": "mini-1.webp"
+      "radius": 128,
+      "tag": "法术",
+      "desc": "范围内每个我方生物生成一个镜像，持续 6 秒，生命为 1，伤害为本体的 30%。",
+      "image": "mirror-card.webp",
+      "motion": null
     },
     {
-      "name": "暮色游侠",
-      "cost": 3,
-      "hp": 335,
-      "hit": 96,
-      "cd": 1.04,
-      "speed": 65,
-      "range": 166,
-      "tag": "远程",
-      "desc": "远距离射击，可以隔着水面支援另一条路。",
-      "image": "mini-2.webp"
+      "name": "恶魔卫士",
+      "key": "felguard",
+      "cost": 5,
+      "hp": 1120,
+      "hit": 150,
+      "cd": 1.5,
+      "speed": 58,
+      "range": 54,
+      "tag": "护甲",
+      "desc": "受到的物理伤害降低 50%。每第三次攻击改为前方 140° 顺劈。",
+      "image": "felguard-card.webp",
+      "motion": "felguard-motion.webp"
     },
     {
-      "name": "破门山羊",
-      "cost": 4,
-      "hp": 870,
-      "hit": 128,
-      "cd": 1.4,
-      "speed": 71,
-      "range": 50,
-      "tag": "攻城",
-      "desc": "只攻击建筑，撞击敌方城门造成双倍伤害。",
-      "image": "mini-3.webp"
+      "name": "地狱火",
+      "key": "infernal",
+      "cost": 6,
+      "hp": 1450,
+      "hit": 180,
+      "cd": 2,
+      "speed": 43.5,
+      "range": 55,
+      "radius": 80,
+      "tag": "空投",
+      "desc": "2 秒后落地，火圈对附近地面敌人造成 100 点元素伤害，不伤建筑。",
+      "image": "infernal-card.webp",
+      "motion": "infernal-motion.webp"
     },
     {
-      "name": "花芽医师",
-      "cost": 2,
-      "hp": 375,
-      "hit": 44,
-      "cd": 1.1,
-      "speed": 63,
-      "range": 124,
-      "tag": "治疗",
-      "desc": "优先为附近受伤的同伴恢复 95 生命，否则远程攻击。",
-      "image": "mini-4.webp"
-    },
-    {
-      "name": "雷光术士",
-      "cost": 4,
-      "hp": 460,
-      "hit": 148,
-      "cd": 1.62,
-      "speed": 57,
-      "range": 133,
-      "tag": "群攻",
-      "desc": "雷击目标，同时伤害其周围 85 范围内的敌人。",
-      "image": "mini-5.webp"
+      "name": "狗头人矿工",
+      "key": "kobold",
+      "cost": 1,
+      "hp": 120,
+      "hit": 25,
+      "cd": 1,
+      "speed": 73,
+      "range": 48,
+      "tag": "采矿",
+      "desc": "经过湖心两侧的金矿时停下采金。每挖到一块矿，获得 1 金。",
+      "image": "kobold-card.webp",
+      "motion": "kobold-motion.webp"
     }
   ],
-  "version": "2.8",
+  "version": "2.9",
   "switches": [
     {
       "row": 3,
@@ -367,7 +347,7 @@
         "team": 0,
         "index": 1,
         "x": 190,
-        "y": 844,
+        "y": 706,
         "hp": 850,
         "lanes": [
           1,
@@ -384,7 +364,7 @@
         "team": 0,
         "index": 2,
         "x": 560,
-        "y": 844,
+        "y": 706,
         "hp": 850,
         "lanes": [
           3,
@@ -417,7 +397,7 @@
         "team": 1,
         "index": 1,
         "x": 190,
-        "y": 126,
+        "y": 264,
         "hp": 850,
         "lanes": [
           1,
@@ -434,7 +414,7 @@
         "team": 1,
         "index": 2,
         "x": 560,
-        "y": 126,
+        "y": 264,
         "hp": 850,
         "lanes": [
           3,
@@ -467,5 +447,39 @@
     ],
     "base": "ArclightBarracks + ArclightTopGuard",
     "flank": "ArclightTower + TowerTrim + ArclightTopGuard"
+  },
+  "deployment": {
+    "forwardPads": [
+      [
+        96,
+        672
+      ],
+      [
+        264,
+        672
+      ],
+      [
+        486,
+        672
+      ],
+      [
+        654,
+        672
+      ]
+    ],
+    "fallback": "At execution time, if the relevant forward tower has fallen, deploy the Felguard or Kobold at the main tower and march down the originally chosen lane.",
+    "echo": "Reflect target coordinates across y=485 for Arcane Mirror and Infernal. Replay commands are guaranteed even if mining income differs.",
+    "mines": [
+      {
+        "x": 180,
+        "y": 485
+      },
+      {
+        "x": 570,
+        "y": 485
+      }
+    ],
+    "orePerMine": 2,
+    "refillSeconds": 15
   }
 }

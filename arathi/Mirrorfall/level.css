@@ -47,3 +47,6 @@ h1{font:700 30px/1.35 "Songti SC",serif;letter-spacing:3px}h2{font-size:17px;let
 #board .base i{height:1.05cqw}
 #board .enemy{top:1.3%;left:1.8%}
 #board .home{bottom:1.6%;right:1.8%}
+
+#target{position:absolute;inset:0;z-index:3;display:block;background:transparent;border:none;border-radius:0;cursor:crosshair;touch-action:manipulation;transform:none}
+#target[hidden],#pads[hidden]{display:none}.card img{border-radius:8px}.card{overflow:hidden}#echo img{border-radius:6px}
