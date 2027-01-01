@@ -53,11 +53,27 @@ main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;padding:21p
 #summons input::-webkit-inner-spin-button,#summons input::-webkit-outer-spin-button{appearance:none}
 @media(max-width:620px){#summons output{margin:0}#summons{gap:7px}}
 #figure{height:263px}#figure.large{height:min(60vh,520px)}#bossRefs summary{cursor:pointer;padding:9px 18px;font-size:12px;color:#bdd1e9;border-top:1px solid #35445b}#bossRefs[hidden]{display:none}
-@media(max-width:660px){#figure{height:385px}#figure.large{height:74vh}}</style>
+@media(max-width:660px){#figure{height:385px}#figure.large{height:74vh}}#miniature{position:relative;display:grid;justify-items:center;gap:1px;flex:none;color:#d6e7c2;font-size:11px;line-height:14px}
+#miniature[hidden]{display:none}
+#miniature img{display:block;width:70px;height:70px;object-fit:contain;transition:transform .18s;filter:drop-shadow(0 3px 4px #0006)}
+#miniature:hover img,#miniature:focus-visible img{transform:scale(1.06)}
+.title:has(#miniature:not([hidden])){display:grid;grid-template-columns:74px 1fr;gap:2px 12px}
+#miniature{grid-row:1/3}
+.title:has(#miniature:not([hidden])) h1{align-self:end}
+.title:has(#miniature:not([hidden])) small{align-self:start}
+#pieceView{margin:auto;padding:0;max-width:min(92vw,590px);border-radius:18px;background:radial-gradient(ellipse at 50% 42%,#34475b,#141f30 74%);color:#fff5dc;border:1px solid #455570;box-shadow:0 20px 70px #03081199}
+#pieceView::backdrop{background:#050b16ce;backdrop-filter:blur(5px)}
+#pieceView .bar{padding:12px 18px;display:flex;gap:20px;align-items:center;justify-content:space-between}
+#pieceView img{display:block;width:min(82vw,64dvh,510px);height:auto;margin:0 auto;filter:drop-shadow(0 9px 13px #0005)}
+#pieceView button{width:32px;height:32px;font-size:23px;color:#dce4ec}
+#pieceView a{color:#cdf591;text-decoration:none;font-size:14px}
+#pieceView a:hover{text-decoration:underline}
+@media(max-width:660px){#miniature img{width:62px;height:62px}.title:has(#miniature:not([hidden])){grid-template-columns:64px 1fr}}
+</style>
 <header><svg viewBox="0 0 36 38" fill="none" stroke="#f2c47a" stroke-width="2"><path d="M18 2 34 12 18 22 2 12Z M2 19 18 29 34 19 M2 26 18 36 34 26"/><path d="M18 7 26 12 18 17 10 12Z" fill="#f2c47a"/></svg>阿拉希棋子工坊</header>
 <main><aside><h2>棋子提案</h2><div id="tabs" role="tablist" aria-label="选择棋子"></div></aside>
 <section id="proposal" role="tabpanel">
-<div class="panel intro"><div class="title"><h1 id="name"></h1><small id="category"></small></div><div class="stat" id="stats"></div><p id="desc"></p><div id="summons" hidden><b>军团集结</b><label for="count">本局召唤次数</label><div class="step"><button id="less" aria-label="减少召唤次数">−</button><input type="number" inputmode="numeric" value="1" id="count" step="1" min="1"><button id="more" aria-label="增加召唤次数">+</button></div><output id="bonus" aria-live="polite"></output></div></div>
+<div class="panel intro"><div class="title"><button hidden id="miniature" aria-label="查看地狱火棋子图" aria-haspopup="dialog"><img width="70" height="70" alt=""><span>棋子图 ↗</span></button><h1 id="name"></h1><small id="category"></small></div><div class="stat" id="stats"></div><p id="desc"></p><div id="summons" hidden><b>军团集结</b><label for="count">本局召唤次数</label><div class="step"><button id="less" aria-label="减少召唤次数">−</button><input type="number" inputmode="numeric" value="1" id="count" step="1" min="1"><button id="more" aria-label="增加召唤次数">+</button></div><output id="bonus" aria-live="polite"></output></div></div>
 <div class="panel show"><iframe id="figure" title="棋子与动作展示"></iframe><details id="bossRefs" hidden><summary>赫洛德 · 原关卡截图</summary><div id="bossPanel">
 <section><div class="caption"><b>赫洛德 · 关卡造型</b><span>血色军械库　普通 · 9 级</span></div>
 <a class="shot levelShot" target="_blank" rel="noopener" href="Reference/Herod-Level.jpg" title="查看完整关卡截图"><img alt="赫洛德关卡造型，查看完整截图" src="Reference/Herod-Level.jpg"></a></section>
@@ -66,6 +82,7 @@ main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;padding:21p
 <div class="panel block"><div class="row"><h2>天赋</h2><small>三选一</small></div><div id="tal"></div></div></div>
 <div class="level panel" id="level"></div>
 </section></main>
+<dialog id="pieceView" aria-labelledby="pieceTitle"><div class="bar"><h2 id="pieceTitle">地狱火 · 棋子图</h2><button aria-label="关闭棋子图" id="pieceClose">×</button></div><img id="pieceArt" alt="军团版地狱火全身棋子，银白圆座，悬浮腰石与绿色邪火"><div class="bar"><small>透明背景 · PNG</small><a href="Icons/Infernal-Mini.png" download="Infernal-Mini.png">保存原图 ↓</a></div></dialog>
 <script>
 const cards=[
 {key:'mirror',file:'Mirror-Image',name:'奥术镜像',cat:'联盟 · 法术',cost:3,color:'#91d4ff',title:'群体镜像',clip:'群体分身',stats:[['4 格','半径'],['1','生命'],['30%','普攻继承'],['6 秒','持续']],text:'可在战场任意位置施放。范围内每个我方生物各生成一个脆弱镜像，受伤即碎。镜像不会再次被复制，也不触发登场效果。',talents:[['盗影','额外复制圈内的敌方生物，镜像为我方作战。'],['隐匿','镜像生成时获得 3 秒潜行。'],['凝实','镜像生命改为本体最大生命值的 20%，最低 1 点。']]},
@@ -160,7 +177,14 @@ function setFilm(){
 }
 function pick(j){selected[ix]=selected[ix]===j?-1:j;update();setFilm();display(defaultAction());$('tal').children[j].focus({preventScroll:true})}
 tabs.innerHTML=cards.map((c,j)=>'<button class="unit" style="--t:'+c.color+'" id="tab'+j+'" role="tab" aria-controls="proposal" aria-label="'+c.name+'" onclick="choose('+j+')"><img alt="" src="'+('Icons/'+c.file+'.webp?v='+(c.key==='infernal'?'legion-portrait-24':'23legion'))+'" ><span><b>'+c.name+'</b><small>'+c.cat+'</small></span><em>'+c.cost+'</em></button>').join('')
+const miniButton=$('miniature'),pieceView=$('pieceView')
+miniButton.onclick=()=>{if(!$('pieceArt').hasAttribute('src'))$('pieceArt').src='Icons/Infernal-Mini.png';pieceView.showModal()}
+$('pieceClose').onclick=()=>pieceView.close()
+pieceView.onclick=e=>{if(e.target===pieceView){const r=pieceView.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pieceView.close()}}
 function choose(i){
+ if(pieceView.open)pieceView.close()
+ miniButton.hidden=i!==2
+ if(i===2&&!miniButton.firstChild.hasAttribute('src'))miniButton.firstChild.src='Icons/Infernal-Mini.webp'
  ix=i;$('bossRefs').hidden=i!==1;$('bossRefs').open=false;stop();film.pause();let c=cards[i];$('proposal').style.setProperty('--t',c.color);$('proposal').setAttribute('aria-labelledby','tab'+i)
  Array.from(tabs.children).forEach((el,j)=>{el.setAttribute('aria-selected',j===i);el.tabIndex=i===j?0:-1})
  $('name').textContent=c.name;$('category').textContent=c.cat+'　 /　'+c.cost+' 金';$('voice').hidden=i!==2
