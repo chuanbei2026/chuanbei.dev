@@ -69,7 +69,7 @@ main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;padding:21p
 <script>
 const cards=[
 {key:'mirror',file:'Mirror-Image',name:'奥术镜像',cat:'联盟 · 法术',cost:3,color:'#91d4ff',title:'群体镜像',clip:'群体分身',stats:[['4 格','半径'],['1','生命'],['30%','普攻继承'],['6 秒','持续']],text:'可在战场任意位置施放。范围内每个我方生物各生成一个脆弱镜像，受伤即碎。镜像不会再次被复制，也不触发登场效果。',talents:[['盗影','额外复制圈内的敌方生物，镜像为我方作战。'],['隐匿','镜像生成时获得 3 秒潜行。'],['凝实','镜像生命改为本体最大生命值的 20%，最低 1 点。']]},
-{key:'guard',file:'Felguard',name:'恶魔卫士',cat:'恶魔 · 近战',cost:4,color:'#ffc483',title:'军团顺劈',clip:'军团顺劈',stats:[['1120','生命'],['150','普攻'],['1.5 秒','间隔'],['100','秒伤'],['中速','移速']],text:'每第三次普攻改为顺劈，对前方 140°、半径 2.5 格内的地面敌人各造成 150 点物理伤害。切换目标保留计数。',talents:[['临终旋风','生命归零后继续留场 3 秒，持续施放旋风斩，随后阵亡。'],['军团集结','本局每召唤一次恶魔卫士，攻速和最大生命值各提高 10%，可叠加。'],['邪能反噬','将实际所受伤害的 20% 反弹给攻击者。普攻和顺劈造成伤害时获得 5% 吸血。']]},
+{key:'guard',file:'Felguard',name:'恶魔卫士',cat:'恶魔 · 近战 · 护甲',armor:0.5,cost:4,color:'#ffc483',title:'军团顺劈',clip:'军团顺劈',stats:[['1120','生命'],['150','普攻'],['1.5 秒','间隔'],['100','秒伤'],['中速','移速']],text:'每第三次普攻改为顺劈，对前方 140°、半径 2.5 格内的地面敌人各造成 150 点物理伤害。切换目标保留计数。',talents:[['临终旋风','生命归零后继续留场 3 秒，持续施放旋风斩，随后阵亡。'],['军团集结','本局每召唤一次恶魔卫士，攻速和最大生命值各提高 10%，可叠加。'],['邪能反噬','将实际所受伤害的 20% 反弹给攻击者。普攻和顺劈造成伤害时获得 5% 吸血。']]},
 {key:'infernal',file:'Infernal',name:'地狱火',cat:'恶魔 · 空投',cost:6,color:'#b9ef82',title:'邪能陨落',clip:'空投与火圈',stats:[['1450','生命'],['180','普攻'],['2 秒','间隔'],['90','秒伤'],['缓慢','移速']],text:'化作绿色火球空投，预警 2 秒后落地，释放一次火圈。对半径 2.5 格内的敌方地面部队造成 100 点元素伤害。',talents:[['攻城','获得攻城特性，对建筑的普攻伤害翻倍。'],['烈焰脉冲','落地后每 4 秒再释放一次火圈。所有火圈命中时使敌人眩晕 2 秒。'],['碎裂重生','阵亡后分裂成两只小地狱火，各继承 50% 生命与普攻，不触发空投或再次分裂。']]}
 ]
 const $=id=>document.getElementById(id),tabs=$('tabs'),film=$('film'),audio=new Audio(),selected=[-1,-1,-1],tracks=['rock-in','rock-skill','rock-guide']
@@ -113,7 +113,7 @@ function levelTable(){
  const hot=col=>columns.includes(col)?' class="linked"':''
  const note=[
  '以复制同级恶魔卫士为例。镜像继承本体 30% 普攻，凝实改为继承 20% 最大生命值。',
- ix===1&&chosen===2?'吸血按每个目标受到的实际伤害计算，表中按未减伤估算。每受到 100 点伤害，向攻击者反弹 20 点。':stacked?'第 '+casts+' 次召唤 · 攻速和最大生命值各提高 '+(stacks()*10)+'%。普攻和顺劈的单次伤害保持不变。':'每 1.5 秒攻击一次。顺劈按每个目标的伤害计算。',
+ ix===1&&chosen===2?'吸血按每个目标受到的实际伤害计算，表中按未减伤估算。例如，200 点物理伤害经护甲减至 100 点，向攻击者反弹 20 点。':stacked?'第 '+casts+' 次召唤 · 攻速和最大生命值各提高 '+(stacks()*10)+'%。普攻和顺劈的单次伤害保持不变。':'每 1.5 秒攻击一次。顺劈按每个目标的伤害计算。',
  '每 2 秒攻击一次。小地狱火的数值按单只计算。攻城仅提高对建筑的普攻伤害。'
  ][ix]
  const data=values.map((list,j)=>'<tr data-page="'+Math.floor(j/10)+'"'+(j%10===9?' class="milestone"':'')+'>'+list.map((v,col)=>'<td'+hot(col)+'>'+v.toLocaleString('zh-CN',{maximumFractionDigits:col===5&&stacked?3:ix===1&&col===5?2:1})+'</td>').join('')+'</tr>').join('')
@@ -143,12 +143,12 @@ function update(){
   $('bonus').textContent='攻速 +'+stacks()*10+'%　最大生命 +'+stacks()*10+'%'
  }
  if(ix===1&&a===0)text+='生命归零后持续施放旋风斩 3 秒，期间无法被治疗，随后阵亡。'
- if(ix===1&&a===2)text+='受到伤害时反弹 20%，普攻和顺劈获得 5% 吸血。反伤不触发吸血。'
+ if(ix===1&&a===2)text+='按减伤后实际受到的伤害反弹 20%，普攻和顺劈获得 5% 吸血。反伤不触发吸血。'
  if(ix===2&&a===2)text+='阵亡后分裂成两只小地狱火，各有 725 点生命，普攻造成 90 点伤害。'
  if(ix===2&&a===0){text+='普攻对建筑造成双倍伤害。'}
  if(ix===2&&a===1)text+='之后每 4 秒再释放一次火圈。所有火圈命中时使敌人眩晕 2 秒。'
  $('stats').innerHTML=stats.map(([v,n])=>'<div><b>'+v+'</b><small>'+n+'</small></div>').join('')
- $('desc').innerHTML='<b>'+c.title+'</b>'+text
+ $('desc').innerHTML=(c.armor?'<b>护甲</b>受到的物理伤害降低 '+(100*c.armor)+'%，元素伤害不变。<br>':'')+'<b>'+c.title+'</b>'+text
  levelTable()
  $('tal').innerHTML=c.talents.map(([name,detail],j)=>'<button class="talent" aria-pressed="'+(a===j)+'" onclick="pick('+j+')"><b>'+name+'</b><span>'+detail+'</span></button>').join('')
 }
@@ -156,7 +156,7 @@ function setFilm(){
  const c=cards[ix],t=selected[ix],reflect=ix===1&&t===2,dying=ix===1&&t===0,solid=ix===0&&t===2,extra=reflect||dying||solid||ix===2&&t>0,part=reflect?'-Reprisal':dying?'-Last-Stand':solid?'-Solid':extra?(t===1?'-Pulse':'-Split'):'',file=c.file+part
  if(film.dataset.file===file)return
  film.pause();film.dataset.file=file;film.poster='Clips/'+file+'.jpg?v=23legion';film.src='Clips/'+file+'.mp4?v=23legion';film.setAttribute('aria-label',c.name+'技能短片');film.load()
- $('clipTitle').textContent=(extra?c.talents[t][0]:c.clip)+' · 8 秒'
+ $('clipTitle').textContent=reflect?'邪能反噬 · 伤害按减伤后计算 · 8 秒':(extra?c.talents[t][0]:c.clip)+' · 8 秒'
 }
 function pick(j){selected[ix]=selected[ix]===j?-1:j;update();setFilm();display(defaultAction());$('tal').children[j].focus({preventScroll:true})}
 tabs.innerHTML=cards.map((c,j)=>'<button class="unit" style="--t:'+c.color+'" id="tab'+j+'" role="tab" aria-controls="proposal" aria-label="'+c.name+'" onclick="choose('+j+')"><img alt="" src="'+('Icons/'+c.file+'.webp?v=23legion')+'" ><span><b>'+c.name+'</b><small>'+c.cat+'</small></span><em>'+c.cost+'</em></button>').join('')
