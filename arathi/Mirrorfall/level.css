@@ -41,3 +41,5 @@ h1{font:700 30px/1.35 "Songti SC",serif;letter-spacing:3px}h2{font-size:17px;let
 
 #paths button{line-height:1.4;padding:6px 1px}#paths small{display:block;color:#afc8e4;font:600 12px/1.4 system-ui;margin-top:2px}#paths button[aria-pressed=true] small{color:#ffdf96}
 @media(max-width:380px){#paths small{font-size:10px}#paths{gap:4px}}
+
+#score{white-space:pre-line}.base{pointer-events:auto}

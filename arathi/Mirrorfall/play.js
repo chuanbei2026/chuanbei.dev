@@ -2,6 +2,9 @@
 const el=id=>document.getElementById(id)
 const ctx=el('canvas').getContext('2d')
 const art=cards.map((c,i)=>{const img=new Image();img.src='mini-'+i+'.webp';img.onload=()=>paint();return img})
+const towerArt=['blue','red','blue-ruin','red-ruin'].map(name=>{
+ const img=new Image();img.onload=()=>paint();img.src='tower-'+name+'.webp';return img
+})
 const pads=lanes.map((name,lane)=>{
  const btn=document.createElement('button')
  btn.setAttribute('aria-label','部署到'+name);btn.textContent='＋';btn.title=name
@@ -39,6 +42,10 @@ function notify(kind,p){
  }
  if(kind==='finish'||kind==='route')return
  const {u,target,healing,damage}=p
+ if(kind==='death'&&u.base){
+  fx.push({kind:'ruin',x:u.x,y:u.y,start:game.time,color:'#ffdc9e',label:['主塔摧毁','左塔摧毁','右塔摧毁'][u.index]})
+  return
+ }
  const color=healing?'#7dff92':teamColor[u.team]
  const x=target?target.x:u.x,y=target?target.y-28:u.y
  const label=kind==='strike'?(healing?'+':'−')+damage:''
@@ -60,6 +67,11 @@ function render(){
  setText('time',Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0'))
  for(const [i,side]of game.sides.entries()){
   const key=i?'red':'blue'
+  const summary=side.towers.map((t,j)=>['主塔','左塔','右塔'][j]+' '+(t.hp||'已摧毁')).join('，')
+  if(cache[key+'Towers']!==summary){
+   el(key+'Hp').parentElement.setAttribute('aria-label',(i?'千面镜':'我方')+'，'+summary)
+   el(key+'Hp').parentElement.title=summary;cache[key+'Towers']=summary
+  }
   if(cache[key]!==side.hp){setText(key+'Hp',side.hp);el(key+'Bar').style.width=side.hp/rules.health*100+'%';cache[key]=side.hp}
  }
  const signature=[...a.deck,a.gold,selected,preview,...a.switches,...b.switches,...b.deck,lock,game.started,game.over].join('/')
@@ -108,7 +120,7 @@ function render(){
   el('mask').hidden=!lock
   if(lock){
    setText('result',game.over||'已暂停')
-   setText('score','我方 '+a.hp+'　·　千面镜 '+b.hp)
+   setText('score','主塔　'+a.hp+' 对 '+b.hp+'\n侧塔合计　'+wingTotal(a)+' 对 '+wingTotal(b))
    setText('resume',done?'再来一局':'继续游戏')
   }
  }
@@ -133,6 +145,23 @@ function ellipse(x,y,rx,ry,color,line=0){
  ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2)
  if(line){ctx.lineWidth=line;ctx.strokeStyle=color;ctx.stroke()}else{ctx.fillStyle=color;ctx.fill()}
 }
+function drawTower(t,now){
+ const {x,y,hp,maxHp,team,index}=t
+ const width=index?68:86
+ if(index){
+  const img=towerArt[team+(hp?0:2)]
+  ellipse(x,y+11,35,12,'#29170760')
+  if(img.naturalWidth){
+   const h=width*img.naturalHeight/img.naturalWidth
+   ctx.drawImage(img,x-width/2,y+19-h,width,h)
+  }
+ }
+ if(!hp)return
+ const top=index?y-85:(team?36:839)
+ ctx.fillStyle='#261b1a';ctx.fillRect(x-width/2-3,top-3,width+6,14)
+ ctx.fillStyle=now-t.blink<.13?'#fff':teamColor[team];ctx.fillRect(x-width/2,top,width*hp/maxHp,8)
+ ctx.fillStyle='#ffffff4d';ctx.fillRect(x-width/2,top,width*hp/maxHp,2)
+}
 function paint(){
  if(!game)return
  const t=game.time
@@ -150,6 +179,7 @@ function paint(){
    ctx.lineWidth=7;ctx.strokeStyle='#154678bc';ctx.stroke();ctx.lineWidth=3.5;ctx.strokeStyle='#95e1ff';ctx.stroke();ctx.restore()
   }
  }
+ for(const side of game.sides)for(const tower of side.towers)drawTower(tower,t)
  const drawn=[]
  for(const u of [...game.units].sort((a,b)=>a.y-b.y)){
   let x=u.x,y=u.y
